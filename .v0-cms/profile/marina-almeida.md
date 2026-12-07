@@ -1,20 +1,21 @@
 ---
 name: Dra. Mayrla Milene
-cro: CRO-PE 123456
-role: Cirurgiã-dentista
-headline: Odontologia de precisão. Cuidado que respeita a sua história.
-introduction: Testando update markdown
-portrait: /images/dra-marina-portrait.png
-whatsapp: '5511999999999'
-email: contato@dramarinaalmeida.com.br
+cro: CRO-PE 19672
+role: Cirurgiã-dentista - CRO-PE 19672
+headline: 'Tratamento de canal com ciência, técnica e segurança'
+introduction: >-
+  Cirurgiã-Dentista graduada pela ASCES, especialista em tratamento de canal com
+  ciência, técnica e segurança pela ABO-PE.
+portrait: ''
+whatsapp: '5581989891194'
+email: mayrla100milene@gmail.com
 linkedin: 'https://www.linkedin.com/'
-instagram: 'https://www.instagram.com/'
-location: São Paulo · SP
+instagram: 'https://www.instagram.com/dra.mayrlamilene/'
+location: ''
 education:
-  - Graduação em Odontologia · Universidade de São Paulo · 2015
+  - Odontologia - ASCES Unita 2024
 specializations:
-  - Especialização em Prótese Dentária · São Leopoldo Mandic · 2018
-  - Aperfeiçoamento em Dentística Restauradora · 2020
+  - Especialização em endodontia - ABO - PE
 immersionCourses:
   - Imersão em Fotografia Odontológica · 2022
   - Planejamento Digital do Sorriso · 2023
