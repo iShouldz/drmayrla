@@ -3,10 +3,7 @@ name: Dra. Mayrla Milene
 cro: CRO-PE 123456
 role: Cirurgiã-dentista
 headline: Odontologia de precisão. Cuidado que respeita a sua história.
-introduction: >-
-  Acredito que o melhor resultado é aquele que parece pertencer a você. Uno
-  escuta atenta, planejamento criterioso e evidência científica para cuidar de
-  cada sorriso com naturalidade — e apoiar equipes clínicas com o mesmo rigor.
+introduction: Testando update markdown
 portrait: /images/dra-marina-portrait.png
 whatsapp: '5511999999999'
 email: contato@dramarinaalmeida.com.br
