@@ -9,7 +9,7 @@ gallery:
 tags:
   - Prevenção
   - Saúde integral
-patientSummary: Retratamento endodôntico + tratamento do MV2 – Elemento 27
+patientSummary: ''
 diagnosis: Avaliação clínica e periodontal sem achados agudos; risco de cárie moderado.
 dentalElements: Avaliação de toda a dentição.
 materials: Instrumental periodontal; evidenciador de biofilme; materiais preventivos.
