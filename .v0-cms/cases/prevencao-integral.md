@@ -1,5 +1,5 @@
 ---
-title: Retratamento endodôntico + tratamento do MV2 – Elemento 27
+title: Retratamento endodôntico
 specialty: Endodontia
 duration: 1 consulta
 image: /v0-cms/cases/caso-02-dente-662cc7.webp
