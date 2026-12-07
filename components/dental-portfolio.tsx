@@ -44,7 +44,7 @@ type ClinicalCase = {
 }
 
 const filters = ['Todos', 'Reabilitação Oral', 'Estética', 'Endodontia', 'Clínica Geral']
-const caseViews = ['Antes', 'Imagem clínica', 'Resultado']
+const caseViews = ['Pré-operatório', 'Transoperatório / RX', 'Resultado final']
 
 export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: ClinicalCase[] }) {
   const [activeFilter, setActiveFilter] = useState('Todos')
@@ -95,6 +95,7 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
           <p className="eyebrow"><span className="eyebrow-dot" /> Odontologia contemporânea · {profile.location}</p>
           <h1>{profile.headline}</h1>
           <p className="hero-intro">{profile.introduction}</p>
+          <p className="demo-note">MODELO DEMONSTRATIVO · revise identidade, CRO, contatos e informações clínicas antes de publicar.</p>
           <div className="hero-actions">
             <a className="button button-dark" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">Agendar uma conversa <ArrowUpRight aria-hidden="true" /></a>
             <a className="text-link" href="#casos">Conheça meu trabalho <ArrowRight aria-hidden="true" /></a>
@@ -162,7 +163,7 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
       <footer className="site-footer section-wrap">
         <div className="footer-brand"><span className="brand-monogram">M<span>.</span></span><div><strong>{profile.name}</strong><small>{profile.role} · {profile.cro}</small></div></div>
         <div className="footer-links"><a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight aria-hidden="true" /></a><a href={`mailto:${profile.email}`}>E-mail <Mail aria-hidden="true" /></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a><a href={profile.instagram} target="_blank" rel="noreferrer">Instagram <Camera aria-hidden="true" /></a></div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.</span><a href={`mailto:${profile.email}?subject=Solicitar%20curr%C3%ADculo%20cl%C3%ADnico`}>Currículo clínico <ArrowUpRight aria-hidden="true" /></a><span>Feito com cuidado, em São Paulo.</span></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.</span><a href="/curriculo-clinico-modelo.txt" download>Baixar modelo de currículo <ArrowUpRight aria-hidden="true" /></a><span>Feito com cuidado, em São Paulo.</span></div>
       </footer>
 
       <Dialog open={!!selectedCase} onOpenChange={(open) => !open && setSelectedCase(null)}>

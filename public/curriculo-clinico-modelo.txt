@@ -1,0 +1,34 @@
+MODELO DEMONSTRATIVO — CURRÍCULO CLÍNICO
+
+Este arquivo é um ponto de partida. Substitua os campos abaixo por informações verdadeiras e verifique os dados antes de compartilhar.
+
+NOME PROFISSIONAL
+[Nome completo]
+
+REGISTRO PROFISSIONAL
+[CRO-UF e número]
+
+CONTATO
+[E-mail profissional]
+[Telefone / WhatsApp profissional]
+[Cidade e estado]
+
+FORMAÇÃO
+[Curso, instituição e ano de conclusão]
+
+ESPECIALIZAÇÕES
+[Especialização, instituição e ano]
+
+APERFEIÇOAMENTOS E CURSOS
+[Curso ou imersão, instituição e ano]
+
+ÁREAS DE ATUAÇÃO
+[Áreas clínicas e procedimentos realizados dentro da sua habilitação]
+
+EXPERIÊNCIA PROFISSIONAL
+[Clínica, função e período]
+
+INFORMAÇÕES ADICIONAIS
+[Idiomas, associações profissionais ou atividades relevantes]
+
+Nota: este modelo não contém credenciais clínicas verificadas e não deve ser apresentado como currículo profissional concluído.
