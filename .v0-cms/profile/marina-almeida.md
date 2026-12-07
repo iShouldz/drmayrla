@@ -2,7 +2,7 @@
 name: Dra. Mayrla Milene
 cro: CRO-PE 19672
 role: Cirurgiã-dentista - CRO-PE 19672
-headline: 'Tratamento de canal com ciência, técnica e segurança'
+headline: Endodontia que preserva sorrisos.
 introduction: >-
   Cirurgiã-Dentista graduada pela ASCES, especialista em tratamento de canal com
   ciência, técnica e segurança pela ABO-PE.
