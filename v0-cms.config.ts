@@ -1,0 +1,49 @@
+import { z } from 'zod'
+import { defineCollection, defineConfig, fields } from 'v0-cms/config'
+
+const clinicalCaseSchema = z.object({
+  title: z.string().min(1),
+  specialty: z.enum(['Reabilitação Oral', 'Estética', 'Endodontia', 'Clínica Geral']),
+  duration: z.string(),
+  image: fields.image(),
+  beforeImage: fields.image().optional(),
+  radiographImage: fields.image().optional(),
+  tags: z.array(z.string()),
+  patientSummary: fields.markdown(),
+  diagnosis: z.string(),
+  dentalElements: z.string(),
+  materials: z.string(),
+  protocol: z.string(),
+  prognosis: z.string(),
+})
+
+export default defineConfig({
+  collections: {
+    cases: defineCollection({
+      label: 'Casos clínicos',
+      schema: clinicalCaseSchema,
+    }),
+    profile: defineCollection({
+      label: 'Perfil profissional',
+      body: false,
+      titleField: 'name',
+      schema: z.object({
+        name: z.string(),
+        cro: z.string(),
+        role: z.string(),
+        headline: z.string(),
+        introduction: fields.markdown(),
+        portrait: fields.image(),
+        whatsapp: z.string(),
+        email: fields.email(),
+        linkedin: fields.url(),
+        instagram: fields.url(),
+        location: z.string(),
+        education: z.array(z.string()),
+        specializations: z.array(z.string()),
+        immersionCourses: z.array(z.string()),
+        competencies: z.array(z.string()),
+      }),
+    }),
+  },
+})

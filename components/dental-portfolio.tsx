@@ -1,0 +1,189 @@
+'use client'
+
+import Image from 'next/image'
+import { useMemo, useState } from 'react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Camera, Check, Mail, Menu, X } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+type Profile = {
+  name: string
+  cro: string
+  role: string
+  headline: string
+  introduction: string
+  portrait: string
+  whatsapp: string
+  email: string
+  linkedin: string
+  instagram: string
+  location: string
+  education: string[]
+  specializations: string[]
+  immersionCourses: string[]
+  competencies: string[]
+}
+
+type ClinicalCase = {
+  slug: string
+  title: string
+  specialty: string
+  duration: string
+  image: string
+  beforeImage?: string
+  radiographImage?: string
+  tags: string[]
+  patientSummary: string
+  diagnosis: string
+  dentalElements: string
+  materials: string
+  protocol: string
+  prognosis: string
+}
+
+const filters = ['Todos', 'Reabilitação Oral', 'Estética', 'Endodontia', 'Clínica Geral']
+const caseViews = ['Antes', 'Imagem clínica', 'Resultado']
+
+export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: ClinicalCase[] }) {
+  const [activeFilter, setActiveFilter] = useState('Todos')
+  const [selectedCase, setSelectedCase] = useState<ClinicalCase | null>(null)
+  const [caseView, setCaseView] = useState(0)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const visibleCases = useMemo(
+    () => activeFilter === 'Todos' ? cases : cases.filter((item) => item.specialty === activeFilter),
+    [activeFilter, cases],
+  )
+
+  const openCase = (item: ClinicalCase) => {
+    setSelectedCase(item)
+    setCaseView(0)
+  }
+
+  const imageForView = selectedCase
+    ? caseView === 0 ? selectedCase.beforeImage || selectedCase.image
+      : caseView === 1 ? selectedCase.radiographImage || selectedCase.image
+        : selectedCase.image
+    : ''
+
+  return (
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#inicio" aria-label={`${profile.name}, início`}>
+          <span className="brand-monogram">M<span>.</span></span>
+          <span className="brand-copy"><strong>{profile.name}</strong><small>{profile.cro}</small></span>
+        </a>
+        <nav className={`desktop-nav ${mobileMenuOpen ? 'is-open' : ''}`} aria-label="Navegação principal">
+          <a href="#inicio" onClick={() => setMobileMenuOpen(false)}>Início</a>
+          <a href="#sobre" onClick={() => setMobileMenuOpen(false)}>Sobre &amp; Formação</a>
+          <a href="#casos" onClick={() => setMobileMenuOpen(false)}>Casos Clínicos</a>
+          <a href="#contato" onClick={() => setMobileMenuOpen(false)}>Contato</a>
+        </nav>
+        <div className="header-actions">
+          <a className="curriculum-link" href="#formacao">Currículo clínico <ArrowDownRight aria-hidden="true" /></a>
+          <a className="button button-dark header-booking" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">Agendar consulta <ArrowUpRight aria-hidden="true" /></a>
+          <button className="mobile-menu-toggle" type="button" aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
+
+      <section className="hero section-wrap" id="inicio">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="eyebrow-dot" /> Odontologia contemporânea · {profile.location}</p>
+          <h1>{profile.headline}</h1>
+          <p className="hero-intro">{profile.introduction}</p>
+          <div className="hero-actions">
+            <a className="button button-dark" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">Agendar uma conversa <ArrowUpRight aria-hidden="true" /></a>
+            <a className="text-link" href="#casos">Conheça meu trabalho <ArrowRight aria-hidden="true" /></a>
+          </div>
+          <div className="hero-note"><span className="note-line" /><span>Ciência, sensibilidade<br />e atenção ao detalhe.</span></div>
+        </div>
+        <div className="hero-visual">
+          <div className="portrait-frame">
+            <Image src={profile.portrait} alt={`Retrato profissional de ${profile.name}`} fill priority sizes="(max-width: 760px) 90vw, 42vw" className="portrait-image" />
+            <span className="portrait-index">SÃO PAULO · BRASIL</span>
+            <div className="portrait-caption"><span>01 / 04</span><span>Prática clínica<br />baseada em evidências</span></div>
+          </div>
+          <div className="hero-stamp"><span>CLÍNICA</span><span>ESTÉTICA</span><span>REABILITAÇÃO</span><i aria-hidden="true">✳</i></div>
+        </div>
+        <a className="hero-scroll" href="#casos"><span>Desça para explorar</span><ArrowDownRight aria-hidden="true" /></a>
+      </section>
+
+      <section className="cases-section section-wrap" id="casos">
+        <div className="section-heading cases-heading">
+          <div><p className="eyebrow">Caderno clínico · 2024 — 2026</p><h2>Casos com intenção.<br /><em>Resultados com sentido.</em></h2></div>
+          <p className="section-aside">Cada plano nasce de uma boa conversa e de uma leitura cuidadosa do contexto clínico.</p>
+        </div>
+        <div className="filter-row" role="group" aria-label="Filtrar casos por especialidade">
+          {filters.map((filter) => <button className={`filter-button ${activeFilter === filter ? 'active' : ''}`} key={filter} type="button" aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>)}
+        </div>
+        <div className="case-grid">
+          {visibleCases.map((item, index) => (
+            <article className={`case-card ${index % 3 === 1 ? 'case-offset' : ''}`} key={item.slug}>
+              <button className="case-image-button" type="button" onClick={() => openCase(item)} aria-label={`Ver detalhes do caso: ${item.title}`}>
+                <div className="case-image-wrap"><Image src={item.image} alt={`Imagem clínica ilustrativa: ${item.title}`} fill sizes="(max-width: 760px) 92vw, 42vw" className="case-image" /><span className="image-caption">REGISTRO CLÍNICO · CASO ILUSTRATIVO</span><span className="case-open"><ArrowUpRight aria-hidden="true" /></span></div>
+              </button>
+              <div className="case-meta"><span>{item.specialty}</span><span>{item.duration}</span></div>
+              <button className="case-title-button" onClick={() => openCase(item)} type="button"><h3>{item.title}</h3><ArrowUpRight aria-hidden="true" /></button>
+              <div className="case-tags">{item.tags.map((tag) => <Badge variant="outline" key={tag}>{tag}</Badge>)}</div>
+            </article>
+          ))}
+        </div>
+        <p className="case-disclaimer">Imagens e informações clínicas apresentadas como estudos de caso demonstrativos. Os detalhes devem ser revisados e substituídos pela profissional antes da publicação.</p>
+      </section>
+
+      <section className="about-section" id="sobre">
+        <div className="about-inner section-wrap">
+          <div className="about-intro"><p className="eyebrow">Uma prática com propósito</p><h2>O cuidado começa<br />antes da cadeira.</h2><p>Mais do que técnica, acredito em uma odontologia que entende pessoas. Escuta ativa, decisões compartilhadas e um plano claro fazem parte de cada encontro.</p><a className="text-link" href="#contato">Vamos conversar <ArrowRight aria-hidden="true" /></a></div>
+          <div className="about-detail"><span className="about-quote-mark">“</span><blockquote>Precisão clínica e naturalidade não são opostos. São o resultado de escolhas feitas com tempo, evidência e respeito.</blockquote><div className="about-signature"><span className="signature-rule" />{profile.name}</div><div className="about-principles"><span><Check aria-hidden="true" /> Planejamento individual</span><span><Check aria-hidden="true" /> Evidência científica</span><span><Check aria-hidden="true" /> Preservação do natural</span></div></div>
+        </div>
+      </section>
+
+      <section className="credentials-section section-wrap" id="formacao">
+        <div className="section-heading credentials-heading"><div><p className="eyebrow">Trajetória e prática</p><h2>Formação em movimento.</h2></div><p className="section-aside">Conhecimento técnico em diálogo com uma prática clínica cuidadosa.</p></div>
+        <div className="credentials-layout">
+          <div className="credentials-label"><span>CURRÍCULO CLÍNICO</span><span>{profile.cro}</span><a href={`mailto:${profile.email}`} className="text-link">Solicitar currículo completo <ArrowUpRight aria-hidden="true" /></a></div>
+          <div className="credentials-content">
+            <CredentialGroup title="Graduação" entries={profile.education} />
+            <CredentialGroup title="Pós-graduação & especializações" entries={profile.specializations} />
+            <CredentialGroup title="Cursos de imersão" entries={profile.immersionCourses} />
+            <div className="competencies"><h3>Competências clínicas</h3><div className="competency-tags">{profile.competencies.map((skill) => <Badge variant="outline" key={skill}>{skill}</Badge>)}</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-section" id="contato">
+        <div className="contact-inner section-wrap"><p className="eyebrow">Um próximo passo, sem pressa</p><h2>Vamos conversar<br />sobre o seu <em>sorriso?</em></h2><a className="button button-light" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">Fale pelo WhatsApp <ArrowUpRight aria-hidden="true" /></a><p className="contact-note">Para pacientes e profissionais que buscam uma parceria clínica.</p></div>
+      </section>
+
+      <footer className="site-footer section-wrap">
+        <div className="footer-brand"><span className="brand-monogram">M<span>.</span></span><div><strong>{profile.name}</strong><small>{profile.role} · {profile.cro}</small></div></div>
+        <div className="footer-links"><a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight aria-hidden="true" /></a><a href={`mailto:${profile.email}`}>E-mail <Mail aria-hidden="true" /></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a><a href={profile.instagram} target="_blank" rel="noreferrer">Instagram <Camera aria-hidden="true" /></a></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.</span><a href={`mailto:${profile.email}?subject=Solicitar%20curr%C3%ADculo%20cl%C3%ADnico`}>Currículo clínico <ArrowUpRight aria-hidden="true" /></a><span>Feito com cuidado, em São Paulo.</span></div>
+      </footer>
+
+      <Dialog open={!!selectedCase} onOpenChange={(open) => !open && setSelectedCase(null)}>
+        <DialogContent className="case-dialog">
+          {selectedCase && <>
+            <DialogHeader className="dialog-heading"><p className="eyebrow">{selectedCase.specialty} · {selectedCase.duration}</p><DialogTitle>{selectedCase.title}</DialogTitle><DialogDescription>Estudo clínico demonstrativo · conteúdo sujeito a revisão profissional</DialogDescription></DialogHeader>
+            <div className="dialog-layout">
+              <div className="dialog-gallery"><div className="dialog-main-image"><Image src={imageForView} alt={`${caseViews[caseView]}: ${selectedCase.title}`} fill sizes="(max-width: 760px) 90vw, 42vw" className="case-image" /></div><div className="gallery-controls" role="group" aria-label="Visualizações do caso">{caseViews.map((view, index) => <button key={view} type="button" className={caseView === index ? 'selected' : ''} aria-pressed={caseView === index} onClick={() => setCaseView(index)}><span>{String(index + 1).padStart(2, '0')}</span>{view}</button>)}</div></div>
+              <div className="dialog-details"><Tabs defaultValue="resumo"><TabsList className="case-tabs"><TabsTrigger value="resumo">Resumo do caso</TabsTrigger><TabsTrigger value="tecnica">Ficha técnica</TabsTrigger></TabsList><TabsContent value="resumo" className="tab-panel"><p className="eyebrow">Para pacientes</p><p className="patient-summary">{selectedCase.patientSummary}</p><div className="case-facts"><span>Duração estimada</span><strong>{selectedCase.duration}</strong><span>Área clínica</span><strong>{selectedCase.specialty}</strong></div><div className="case-tags">{selectedCase.tags.map((tag) => <Badge variant="outline" key={tag}>{tag}</Badge>)}</div></TabsContent><TabsContent value="tecnica" className="tab-panel"><p className="eyebrow">Para equipes clínicas</p><TechnicalField label="Diagnóstico" value={selectedCase.diagnosis} /><TechnicalField label="Elementos dentais" value={selectedCase.dentalElements} /><TechnicalField label="Materiais / sistemas" value={selectedCase.materials} /><TechnicalField label="Protocolo executado" value={selectedCase.protocol} /><TechnicalField label="Prognóstico" value={selectedCase.prognosis} /></TabsContent></Tabs></div>
+            </div>
+          </>}
+        </DialogContent>
+      </Dialog>
+    </main>
+  )
+}
+
+function CredentialGroup({ title, entries }: { title: string; entries: string[] }) {
+  return <div className="credential-group"><h3>{title}</h3><ul>{entries.map((entry) => <li key={entry}>{entry}<ArrowUpRight aria-hidden="true" /></li>)}</ul></div>
+}
+
+function TechnicalField({ label, value }: { label: string; value: string }) {
+  return <div className="technical-field"><span>{label}</span><p>{value}</p></div>
+}
