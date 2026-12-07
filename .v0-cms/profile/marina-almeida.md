@@ -6,7 +6,7 @@ headline: 'Tratamento de canal com ciência, técnica e segurança'
 introduction: >-
   Cirurgiã-Dentista graduada pela ASCES, especialista em tratamento de canal com
   ciência, técnica e segurança pela ABO-PE.
-portrait: ''
+portrait: /v0-cms/profile/foto-perfil-profissional-1901f3.webp
 whatsapp: '5581989891194'
 email: mayrla100milene@gmail.com
 linkedin: 'https://www.linkedin.com/'
