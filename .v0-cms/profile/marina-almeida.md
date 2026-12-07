@@ -1,7 +1,7 @@
 ---
-name: Dra. Marina Almeida
-cro: CRO-SP 123456
-role: Cirurgiã-dentista · Reabilitação e Estética
+name: Dra. Mayrla Milene
+cro: CRO-PE 123456
+role: Cirurgiã-dentista
 headline: Odontologia de precisão. Cuidado que respeita a sua história.
 introduction: >-
   Acredito que o melhor resultado é aquele que parece pertencer a você. Uno
@@ -10,8 +10,8 @@ introduction: >-
 portrait: /images/dra-marina-portrait.png
 whatsapp: '5511999999999'
 email: contato@dramarinaalmeida.com.br
-linkedin: https://www.linkedin.com/
-instagram: https://www.instagram.com/
+linkedin: 'https://www.linkedin.com/'
+instagram: 'https://www.instagram.com/'
 location: São Paulo · SP
 education:
   - Graduação em Odontologia · Universidade de São Paulo · 2015
@@ -34,8 +34,10 @@ clinicalMaterials:
   - Cerâmicas vítreas e materiais provisórios para reabilitações indiretas.
   - Cimentos obturadores biocerâmicos e materiais para endodontia.
 motorsAndEquipment:
-  - Motores endodônticos com controle de torque e localizador foraminal integrado.
-  - Sistemas rotatórios e reciprocantes em NiTi, selecionados conforme anatomia.
+  - >-
+    Motores endodônticos com controle de torque e localizador foraminal
+    integrado.
+  - 'Sistemas rotatórios e reciprocantes em NiTi, selecionados conforme anatomia.'
   - Ultrassom clínico para procedimentos endodônticos e acabamento restaurador.
   - Fotografia clínica com câmera macro e iluminação dedicada.
 digitalResources:
@@ -44,6 +46,9 @@ digitalResources:
   - Mock-up para validação estética e comunicação do plano de tratamento.
 clinicalProtocols:
   - Isolamento absoluto e controle de umidade em procedimentos adesivos.
-  - Seleção de protocolos conforme diagnóstico, evidência e necessidade individual.
+  - >-
+    Seleção de protocolos conforme diagnóstico, evidência e necessidade
+    individual.
   - Registro fotográfico e acompanhamento clínico por etapas.
 ---
+
