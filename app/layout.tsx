@@ -7,8 +7,8 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' })
 
 export const metadata: Metadata = {
-  title: 'Dra. Marina Almeida | Odontologia de precisão',
-  description: 'Odontologia contemporânea, reabilitação oral e estética com cuidado individualizado em São Paulo.',
+  title: 'Dra. Mayrla Milene | Endodontia',
+  description: 'Odontologia.',
   generator: 'v0.app',
   icons: {
     icon: [
