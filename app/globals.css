@@ -131,6 +131,19 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .about-principles span { display: flex; align-items: center; gap: 7px; font-size: 9px; }
 .about-principles svg { width: 12px; height: 12px; color: var(--primary); }
 
+.technical-practice-section { padding-block: 112px 105px; }
+.technical-practice-heading { margin-bottom: 52px; }
+.technical-practice-heading h2 { margin-top: 19px; font-size: clamp(39px, 4.8vw, 58px); }
+.technical-practice-heading h2 em { color: var(--primary); font-weight: 400; }
+.technical-practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 9%; }
+.technical-practice-card { padding: 22px 0 25px; border-top: 1px solid var(--border); }
+.technical-practice-card .eyebrow { margin-bottom: 13px; opacity: .55; }
+.technical-practice-card h3 { margin: 0 0 16px; font-family: var(--font-playfair), Georgia, serif; font-size: 25px; font-weight: 400; }
+.technical-practice-card ul { display: flex; flex-direction: column; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.technical-practice-card li { padding-left: 15px; font-size: 11px; line-height: 1.75; opacity: .75; }
+.technical-practice-card li::before { content: "—"; margin-left: -15px; margin-right: 7px; color: var(--primary); }
+.technical-disclaimer { max-width: 630px; margin: 24px 0 0; font-size: 10px; line-height: 1.7; opacity: .55; }
+
 .credentials-section { padding-block: 115px 120px; }
 .credentials-heading { margin-bottom: 67px; }
 .credentials-heading h2 { font-size: clamp(39px, 4.8vw, 58px); }
@@ -169,8 +182,13 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .dialog-heading [data-slot="dialog-description"] { font-size: 10px; opacity: .62; }
 .dialog-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .dialog-main-image { position: relative; aspect-ratio: 1.13; background: var(--card); overflow: hidden; }
-.gallery-controls { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border); }
-.gallery-controls button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 11px 8px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: 9px; cursor: pointer; }
+.carousel-controls { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 9px; padding: 5px; background: var(--background); color: var(--foreground); }
+.carousel-controls button { display: grid; width: 30px; height: 30px; place-items: center; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.carousel-controls button:hover { background: var(--primary); color: var(--background); }
+.carousel-controls svg { width: 15px; height: 15px; }
+.carousel-controls span { min-width: 42px; font-size: 9px; text-align: center; }
+.gallery-controls { display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: thin; }
+.gallery-controls button { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 3px; padding: 11px 8px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: 9px; cursor: pointer; }
 .gallery-controls button span { font-size: 8px; opacity: .5; }
 .gallery-controls button.selected { border-bottom-color: var(--primary); color: var(--primary); }
 .case-tabs { display: flex; width: 100%; height: auto; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; }
@@ -197,6 +215,7 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .hero h1 { font-size: clamp(46px, 6vw, 68px); }
   .hero-stamp { right: -10px; width: 108px; height: 108px; }
   .about-inner, .credentials-layout { gap: 8%; }
+  .technical-practice-grid { column-gap: 7%; }
 }
 @media (max-width: 760px) {
   .section-wrap { width: calc(100% - 40px); }
@@ -237,6 +256,10 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .case-title-button h3 { font-size: 27px; }
   .case-disclaimer { margin-top: 31px; text-align: left; }
   .about-inner { grid-template-columns: 1fr; gap: 55px; padding-block: 77px; }
+  .technical-practice-section { padding-block: 77px; }
+  .technical-practice-heading { margin-bottom: 34px; }
+  .technical-practice-grid { grid-template-columns: 1fr; }
+  .technical-practice-card { padding-block: 18px; }
   .about-detail { padding-left: 0; }
   .about-quote-mark { top: -21px; }
   .about-detail blockquote { font-size: 30px; }

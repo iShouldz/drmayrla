@@ -28,4 +28,22 @@ competencies:
   - Endodontia
   - Planejamento digital
   - Fotografia clínica
+clinicalMaterials:
+  - Sistemas adesivos universais e cimentos resinosos para protocolos adesivos.
+  - Resinas compostas para restaurações diretas e ajustes estéticos.
+  - Cerâmicas vítreas e materiais provisórios para reabilitações indiretas.
+  - Cimentos obturadores biocerâmicos e materiais para endodontia.
+motorsAndEquipment:
+  - Motores endodônticos com controle de torque e localizador foraminal integrado.
+  - Sistemas rotatórios e reciprocantes em NiTi, selecionados conforme anatomia.
+  - Ultrassom clínico para procedimentos endodônticos e acabamento restaurador.
+  - Fotografia clínica com câmera macro e iluminação dedicada.
+digitalResources:
+  - Planejamento digital do sorriso e enceramento diagnóstico.
+  - Radiografia digital e documentação fotográfica clínica.
+  - Mock-up para validação estética e comunicação do plano de tratamento.
+clinicalProtocols:
+  - Isolamento absoluto e controle de umidade em procedimentos adesivos.
+  - Seleção de protocolos conforme diagnóstico, evidência e necessidade individual.
+  - Registro fotográfico e acompanhamento clínico por etapas.
 ---

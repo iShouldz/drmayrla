@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useMemo, useState } from 'react'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Camera, Check, Mail, Menu, X } from 'lucide-react'
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Camera, Check, Mail, Menu, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -24,6 +24,10 @@ type Profile = {
   specializations: string[]
   immersionCourses: string[]
   competencies: string[]
+  clinicalMaterials?: string[]
+  motorsAndEquipment?: string[]
+  digitalResources?: string[]
+  clinicalProtocols?: string[]
 }
 
 type ClinicalCase = {
@@ -32,6 +36,7 @@ type ClinicalCase = {
   specialty: string
   duration: string
   image: string
+  gallery?: string[]
   beforeImage?: string
   radiographImage?: string
   tags: string[]
@@ -44,7 +49,6 @@ type ClinicalCase = {
 }
 
 const filters = ['Todos', 'Reabilitação Oral', 'Estética', 'Endodontia', 'Clínica Geral']
-const caseViews = ['Pré-operatório', 'Transoperatório / RX', 'Resultado final']
 
 export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: ClinicalCase[] }) {
   const [activeFilter, setActiveFilter] = useState('Todos')
@@ -62,11 +66,16 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
     setCaseView(0)
   }
 
-  const imageForView = selectedCase
-    ? caseView === 0 ? selectedCase.beforeImage || selectedCase.image
-      : caseView === 1 ? selectedCase.radiographImage || selectedCase.image
-        : selectedCase.image
-    : ''
+  const caseImages = selectedCase
+    ? selectedCase.gallery?.length
+      ? selectedCase.gallery
+      : [selectedCase.beforeImage || selectedCase.image, selectedCase.radiographImage || selectedCase.image, selectedCase.image]
+    : []
+  const imageForView = caseImages[caseView] || ''
+
+  const changeCaseImage = (direction: number) => {
+    setCaseView((current) => (current + direction + caseImages.length) % caseImages.length)
+  }
 
   return (
     <main>
@@ -79,6 +88,7 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
           <a href="#inicio" onClick={() => setMobileMenuOpen(false)}>Início</a>
           <a href="#sobre" onClick={() => setMobileMenuOpen(false)}>Sobre &amp; Formação</a>
           <a href="#casos" onClick={() => setMobileMenuOpen(false)}>Casos Clínicos</a>
+          <a href="#atuacao-tecnica" onClick={() => setMobileMenuOpen(false)}>Atuação técnica</a>
           <a href="#contato" onClick={() => setMobileMenuOpen(false)}>Contato</a>
         </nav>
         <div className="header-actions">
@@ -143,6 +153,17 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
         </div>
       </section>
 
+      <section className="technical-practice-section section-wrap" id="atuacao-tecnica">
+        <div className="section-heading technical-practice-heading"><div><p className="eyebrow">Recursos e protocolos</p><h2>Atuação técnica<br /><em>com método e precisão.</em></h2></div><p className="section-aside">Uma visão objetiva dos recursos, instrumentais e fluxos clínicos utilizados na prática.</p></div>
+        <div className="technical-practice-grid">
+          <TechnicalGroup title="Materiais clínicos" entries={profile.clinicalMaterials} />
+          <TechnicalGroup title="Motores & equipamentos" entries={profile.motorsAndEquipment} />
+          <TechnicalGroup title="Recursos digitais" entries={profile.digitalResources} />
+          <TechnicalGroup title="Protocolos de trabalho" entries={profile.clinicalProtocols} />
+        </div>
+        <p className="technical-disclaimer">Os itens são apresentados como referência de demonstração. A lista deve ser revisada para refletir os materiais e equipamentos efetivamente utilizados pela profissional.</p>
+      </section>
+
       <section className="credentials-section section-wrap" id="formacao">
         <div className="section-heading credentials-heading"><div><p className="eyebrow">Trajetória e prática</p><h2>Formação em movimento.</h2></div><p className="section-aside">Conhecimento técnico em diálogo com uma prática clínica cuidadosa.</p></div>
         <div className="credentials-layout">
@@ -171,7 +192,7 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
           {selectedCase && <>
             <DialogHeader className="dialog-heading"><p className="eyebrow">{selectedCase.specialty} · {selectedCase.duration}</p><DialogTitle>{selectedCase.title}</DialogTitle><DialogDescription>Estudo clínico demonstrativo · conteúdo sujeito a revisão profissional</DialogDescription></DialogHeader>
             <div className="dialog-layout">
-              <div className="dialog-gallery"><div className="dialog-main-image"><Image src={imageForView} alt={`${caseViews[caseView]}: ${selectedCase.title}`} fill sizes="(max-width: 760px) 90vw, 42vw" className="case-image" /></div><div className="gallery-controls" role="group" aria-label="Visualizações do caso">{caseViews.map((view, index) => <button key={view} type="button" className={caseView === index ? 'selected' : ''} aria-pressed={caseView === index} onClick={() => setCaseView(index)}><span>{String(index + 1).padStart(2, '0')}</span>{view}</button>)}</div></div>
+              <div className="dialog-gallery"><div className="dialog-main-image"><Image src={imageForView} alt={`Imagem ${caseView + 1} de ${caseImages.length}: ${selectedCase.title}`} fill sizes="(max-width: 760px) 90vw, 42vw" className="case-image" /><div className="carousel-controls"><button type="button" onClick={() => changeCaseImage(-1)} aria-label="Imagem anterior"><ArrowLeft aria-hidden="true" /></button><span>{String(caseView + 1).padStart(2, '0')} / {String(caseImages.length).padStart(2, '0')}</span><button type="button" onClick={() => changeCaseImage(1)} aria-label="Próxima imagem"><ArrowRight aria-hidden="true" /></button></div></div><div className="gallery-controls" role="group" aria-label="Escolher imagem do caso">{caseImages.map((image, index) => <button key={`${image}-${index}`} type="button" className={caseView === index ? 'selected' : ''} aria-pressed={caseView === index} aria-label={`Mostrar imagem ${index + 1}`} onClick={() => setCaseView(index)}><span>{String(index + 1).padStart(2, '0')}</span>Imagem {index + 1}</button>)}</div></div>
               <div className="dialog-details"><Tabs defaultValue="resumo"><TabsList className="case-tabs"><TabsTrigger value="resumo">Resumo do caso</TabsTrigger><TabsTrigger value="tecnica">Ficha técnica</TabsTrigger></TabsList><TabsContent value="resumo" className="tab-panel"><p className="eyebrow">Para pacientes</p><p className="patient-summary">{selectedCase.patientSummary}</p><div className="case-facts"><span>Duração estimada</span><strong>{selectedCase.duration}</strong><span>Área clínica</span><strong>{selectedCase.specialty}</strong></div><div className="case-tags">{selectedCase.tags.map((tag) => <Badge variant="outline" key={tag}>{tag}</Badge>)}</div></TabsContent><TabsContent value="tecnica" className="tab-panel"><p className="eyebrow">Para equipes clínicas</p><TechnicalField label="Diagnóstico" value={selectedCase.diagnosis} /><TechnicalField label="Elementos dentais" value={selectedCase.dentalElements} /><TechnicalField label="Materiais / sistemas" value={selectedCase.materials} /><TechnicalField label="Protocolo executado" value={selectedCase.protocol} /><TechnicalField label="Prognóstico" value={selectedCase.prognosis} /></TabsContent></Tabs></div>
             </div>
           </>}
@@ -187,4 +208,9 @@ function CredentialGroup({ title, entries }: { title: string; entries: string[] 
 
 function TechnicalField({ label, value }: { label: string; value: string }) {
   return <div className="technical-field"><span>{label}</span><p>{value}</p></div>
+}
+
+function TechnicalGroup({ title, entries = [] }: { title: string; entries?: string[] }) {
+  if (!entries.length) return null
+  return <article className="technical-practice-card"><p className="eyebrow">Especificações</p><h3>{title}</h3><ul>{entries.map((entry) => <li key={entry}>{entry}</li>)}</ul></article>
 }
