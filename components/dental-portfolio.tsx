@@ -103,23 +103,17 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
 
       <section className="hero section-wrap" id="inicio">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" /> Odontologia contemporânea · {profile.location}</p>
           <h1>{profile.headline}</h1>
           <p className="hero-intro">{profile.introduction}</p>
-          <p className="demo-note">MODELO DEMONSTRATIVO · revise identidade, CRO, contatos e informações clínicas antes de publicar.</p>
           <div className="hero-actions">
             <a className="button button-dark" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">Agendar uma conversa <ArrowUpRight aria-hidden="true" /></a>
             <a className="text-link" href="#casos">Conheça meu trabalho <ArrowRight aria-hidden="true" /></a>
           </div>
-          <div className="hero-note"><span className="note-line" /><span>Ciência, sensibilidade<br />e atenção ao detalhe.</span></div>
         </div>
         <div className="hero-visual">
           <div className="portrait-frame">
             <Image src={profile.portrait} alt={`Retrato profissional de ${profile.name}`} fill priority sizes="(max-width: 760px) 90vw, 42vw" className="portrait-image" />
-            <span className="portrait-index">SÃO PAULO · BRASIL</span>
-            <div className="portrait-caption"><span>01 / 04</span><span>Prática clínica<br />baseada em evidências</span></div>
           </div>
-          <div className="hero-stamp"><span>CLÍNICA</span><span>ESTÉTICA</span><span>REABILITAÇÃO</span><i aria-hidden="true">✳</i></div>
         </div>
         <a className="hero-scroll" href="#casos"><span>Desça para explorar</span><ArrowDownRight aria-hidden="true" /></a>
       </section>
@@ -127,7 +121,6 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
       <section className="cases-section section-wrap" id="casos">
         <div className="section-heading cases-heading">
           <div><p className="eyebrow">Caderno clínico · 2024 — 2026</p><h2>Casos com intenção.<br /><em>Resultados com sentido.</em></h2></div>
-          <p className="section-aside">Cada plano nasce de uma boa conversa e de uma leitura cuidadosa do contexto clínico.</p>
         </div>
         <div className="filter-row" role="group" aria-label="Filtrar casos por especialidade">
           {filters.map((filter) => <button className={`filter-button ${activeFilter === filter ? 'active' : ''}`} key={filter} type="button" aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>)}
@@ -144,7 +137,6 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
             </article>
           ))}
         </div>
-        <p className="case-disclaimer">Imagens e informações clínicas apresentadas como estudos de caso demonstrativos. Os detalhes devem ser revisados e substituídos pela profissional antes da publicação.</p>
       </section>
 
       <section className="about-section" id="sobre">
@@ -155,14 +147,12 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
       </section>
 
       <section className="technical-practice-section section-wrap" id="atuacao-tecnica">
-        <div className="section-heading technical-practice-heading"><div><p className="eyebrow">Recursos e protocolos</p><h2>Atuação técnica<br /><em>com método e precisão.</em></h2></div><p className="section-aside">Uma visão objetiva dos recursos, instrumentais e fluxos clínicos utilizados na prática.</p></div>
         <div className="technical-practice-grid">
           <TechnicalGroup title="Materiais clínicos" entries={profile.clinicalMaterials} />
           <TechnicalGroup title="Motores & equipamentos" entries={profile.motorsAndEquipment} />
           <TechnicalGroup title="Recursos digitais" entries={profile.digitalResources} />
           <TechnicalGroup title="Protocolos de trabalho" entries={profile.clinicalProtocols} />
         </div>
-        <p className="technical-disclaimer">Os itens são apresentados como referência de demonstração. A lista deve ser revisada para refletir os materiais e equipamentos efetivamente utilizados pela profissional.</p>
       </section>
 
       <section className="credentials-section section-wrap" id="formacao">
