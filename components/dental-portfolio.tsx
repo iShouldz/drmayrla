@@ -395,23 +395,14 @@ export function DentalPortfolio({
                 entries={profile.clinicalMaterials}
               />
               <TechnicalGroup
-                title="Motores & equipamentos"
-                entries={profile.motorsAndEquipment}
-              />
-            </div>
-            <figure className="technical-practice-portrait">
-              <Image
-                src="/images/dental-surgeon-cutout.png"
-                alt="Retrato da Dra. Mayrla Milene com as mãos unidas."
-                width={1280}
-                height={2048}
-                sizes="(max-width: 760px) 82vw, (max-width: 1100px) 30vw, 26vw"
-              />
-            </figure>
-            <div className="technical-practice-column">
-              <TechnicalGroup
                 title="Recursos digitais"
                 entries={profile.digitalResources}
+              />
+            </div>
+            <div className="technical-practice-column">
+              <TechnicalGroup
+                title="Motores & equipamentos"
+                entries={profile.motorsAndEquipment}
               />
               <TechnicalGroup
                 title="Protocolos de trabalho"
