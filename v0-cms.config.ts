@@ -35,6 +35,7 @@ export default defineConfig({
         headline: z.string(),
         introduction: fields.markdown(),
         portrait: fields.image(),
+        curriculum: z.string().optional(),
         whatsapp: z.string(),
         email: fields.email(),
         linkedin: fields.url(),

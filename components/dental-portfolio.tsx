@@ -15,6 +15,7 @@ type Profile = {
   headline: string
   introduction: string
   portrait: string
+  curriculum?: string
   whatsapp: string
   email: string
   linkedin: string
@@ -175,7 +176,7 @@ export function DentalPortfolio({ profile, cases }: { profile: Profile; cases: C
       <footer className="site-footer section-wrap">
         <div className="footer-brand"><span className="brand-monogram">M<span>.</span></span><div><strong>{profile.name}</strong><small>{profile.role} · {profile.cro}</small></div></div>
         <div className="footer-links"><a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight aria-hidden="true" /></a><a href={`mailto:${profile.email}`}>E-mail <Mail aria-hidden="true" /></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a><a href={profile.instagram} target="_blank" rel="noreferrer">Instagram <Camera aria-hidden="true" /></a></div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.</span><a href="/curriculo-clinico-modelo.txt" download>Baixar modelo de currículo <ArrowUpRight aria-hidden="true" /></a><span>Feito com cuidado, em São Paulo.</span></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name}. Todos os direitos reservados.</span>{profile.curriculum ? <a href={profile.curriculum} download>Baixar currículo clínico <ArrowUpRight aria-hidden="true" /></a> : null}<span>Feito com cuidado, em São Paulo.</span></div>
       </footer>
 
       <Dialog open={!!selectedCase} onOpenChange={(open) => !open && setSelectedCase(null)}>
