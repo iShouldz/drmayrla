@@ -52,6 +52,11 @@ content:
           path: public/v0-cms/cases
           multiple:
             max: 12
+      - name: videos
+        label: Vídeos do procedimento (links do YouTube)
+        type: string
+        list: true
+        required: false
       - name: beforeImage
         label: Imagem inicial
         type: image

@@ -215,6 +215,23 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .technical-field { display: grid; grid-template-columns: minmax(145px, .7fr) minmax(0, 1.3fr); gap: 22px; padding: 20px 0; border-bottom: 1px solid var(--border); }
 .technical-field span { font-size: 14px; line-height: 1.55; font-weight: 600; }
 .technical-field p { margin: 0; font-size: 15px; line-height: 1.8; opacity: .8; }
+.image-fullscreen-toggle { position: absolute; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font-size: 12px; line-height: 1.4; cursor: pointer; }
+.image-fullscreen-toggle svg { width: 18px; height: 18px; }
+.image-fullscreen-toggle:hover { background: var(--primary); color: var(--background); }
+.image-fullscreen-toggle:focus-visible, .carousel-controls button:focus-visible, .gallery-controls button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.case-dialog.case-dialog-fullscreen { position: fixed; inset: 0; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; transform: none; translate: none; --tw-translate-x: 0; --tw-translate-y: 0; display: flex; flex-direction: column; gap: 0; overflow: hidden; padding: 16px; border: 0; background: var(--background); color: var(--foreground); overscroll-behavior: contain; }
+.case-dialog-fullscreen .dialog-layout { display: flex; flex: 1 1 auto; min-height: 0; align-items: stretch; gap: 0; }
+.case-dialog-fullscreen .dialog-gallery { display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; flex-direction: column; }
+.case-dialog-fullscreen .dialog-details { display: none; }
+.case-dialog-fullscreen .dialog-main-image { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
+.case-dialog-fullscreen .dialog-main-image .case-image { object-fit: contain; }
+.case-dialog-fullscreen .gallery-controls { flex: 0 0 auto; justify-content: center; padding-block: 12px 2px; }
+.procedure-videos { display: flex; flex-direction: column; gap: 18px; }
+.procedure-video { margin: 0; border: 1px solid var(--border); background: var(--card); }
+.procedure-video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--card); }
+.procedure-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.procedure-video figcaption { padding: 12px 14px; font-size: 12px; line-height: 1.5; }
+.procedure-videos-empty { margin: 0; font-size: 14px; line-height: 1.6; opacity: .7; }
 
 @media (max-width: 960px) {
   .case-dialog { width: calc(100vw - 40px); padding: 32px; }

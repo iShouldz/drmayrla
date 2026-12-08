@@ -7,6 +7,7 @@ const clinicalCaseSchema = z.object({
   duration: z.string(),
   image: fields.image(),
   gallery: z.array(fields.image()).optional(),
+  videos: z.array(z.string()).optional(),
   beforeImage: fields.image().optional(),
   radiographImage: fields.image().optional(),
   tags: z.array(z.string()),
