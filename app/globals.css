@@ -57,6 +57,7 @@ button { color: inherit; font: inherit; }
 .desktop-nav a:hover, .curriculum-link:hover, .footer-links a:hover { opacity: .58; }
 .header-actions { display: flex; align-items: center; gap: 20px; }
 .curriculum-link { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.header-actions .curriculum-link { min-height: 44px; padding: 0 17px; font-weight: 600; }
 
 .curriculum-link svg, .button svg, .text-link svg, .footer-links svg, .footer-bottom svg { width: 14px; height: 14px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 13px 17px; min-height: 44px; font-size: 11px; font-weight: 600; transition: background .2s ease, color .2s ease, transform .2s ease; }
