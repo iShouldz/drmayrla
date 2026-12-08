@@ -131,23 +131,23 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .about-principles span { display: flex; align-items: center; gap: 7px; font-size: 9px; }
 .about-principles svg { width: 12px; height: 12px; color: var(--primary); }
 
-.technical-practice-section { padding-block: 108px 112px; background: var(--primary); color: var(--background); }
+.technical-practice-section { padding-block: 108px 112px; background: var(--card); color: var(--foreground); }
 .technical-practice-intro { display: flex; align-items: end; justify-content: space-between; gap: 48px; margin-bottom: 62px; }
 .technical-practice-heading { max-width: 710px; }
-.technical-practice-heading .eyebrow { opacity: .72; }
+.technical-practice-heading .eyebrow { color: var(--primary); opacity: .78; }
 .technical-practice-heading h2 { margin: 22px 0 0; font-size: clamp(42px, 5.1vw, 66px); line-height: 1.04; text-wrap: balance; }
-.technical-practice-heading h2 em { color: var(--background); font-weight: 400; }
-.technical-practice-summary { max-width: 340px; margin: 0 0 7px; font-size: 14px; line-height: 1.8; opacity: .78; }
+.technical-practice-heading h2 em { color: var(--primary); font-weight: 400; }
+.technical-practice-summary { max-width: 340px; margin: 0 0 7px; font-size: 14px; line-height: 1.8; opacity: .76; }
 .technical-practice-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, .9fr) minmax(0, 1fr); align-items: stretch; gap: clamp(24px, 4vw, 64px); }
 .technical-practice-column { display: flex; flex-direction: column; }
-.technical-practice-card { padding: 25px 0 30px; border-top: 1px solid rgba(250,249,246,.32); }
+.technical-practice-card { padding: 25px 0 30px; border-top: 1px solid var(--border); }
 .technical-practice-portrait { display: flex; align-items: flex-end; justify-content: center; align-self: stretch; min-width: 0; margin: 0; }
-.technical-practice-portrait img { display: block; width: 100%; height: auto; max-height: min(68vh, 600px); object-fit: contain; object-position: center bottom; filter: drop-shadow(0 12px 20px rgba(0,0,0,.14)); }
+.technical-practice-portrait img { display: block; width: 100%; height: auto; max-height: min(68vh, 600px); object-fit: contain; object-position: center bottom; filter: none; }
 .technical-practice-card h3 { margin: 0 0 18px; font-family: var(--font-playfair), Georgia, serif; font-size: 29px; font-weight: 400; }
 .technical-practice-card ul { display: flex; flex-direction: column; gap: 11px; padding: 0; margin: 0; list-style: none; }
-.technical-practice-card li { padding-left: 15px; font-size: 13px; line-height: 1.75; opacity: .8; }
-.technical-practice-card li::before { content: "—"; margin-left: -15px; margin-right: 7px; color: var(--background); opacity: .7; }
-.technical-disclaimer { max-width: 630px; margin: 24px 0 0; font-size: 10px; line-height: 1.7; opacity: .55; }
+.technical-practice-card li { padding-left: 15px; font-size: 13px; line-height: 1.75; opacity: .78; }
+.technical-practice-card li::before { content: "—"; margin-left: -15px; margin-right: 7px; color: var(--primary); opacity: .8; }
+.technical-disclaimer { max-width: 630px; margin: 24px 0 0; font-size: 10px; line-height: 1.7; opacity: .62; }
 
 .credentials-section { padding-block: 115px 120px; }
 .credentials-heading { margin-bottom: 67px; }
