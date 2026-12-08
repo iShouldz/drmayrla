@@ -388,23 +388,36 @@ export function DentalPortfolio({
               cada etapa com evidência, atenção e segurança.
             </p>
           </header>
-          <div className="technical-practice-grid">
-            <TechnicalGroup
-              title="Materiais clínicos"
-              entries={profile.clinicalMaterials}
-            />
-            <TechnicalGroup
-              title="Motores & equipamentos"
-              entries={profile.motorsAndEquipment}
-            />
-            <TechnicalGroup
-              title="Recursos digitais"
-              entries={profile.digitalResources}
-            />
-            <TechnicalGroup
-              title="Protocolos de trabalho"
-              entries={profile.clinicalProtocols}
-            />
+          <div className="technical-practice-layout">
+            <div className="technical-practice-column">
+              <TechnicalGroup
+                title="Materiais clínicos"
+                entries={profile.clinicalMaterials}
+              />
+              <TechnicalGroup
+                title="Motores & equipamentos"
+                entries={profile.motorsAndEquipment}
+              />
+            </div>
+            <figure className="technical-practice-portrait">
+              <Image
+                src="/images/dental-surgeon-cutout.png"
+                alt="Retrato da Dra. Mayrla Milene com as mãos unidas."
+                width={1280}
+                height={2048}
+                sizes="(max-width: 760px) 82vw, (max-width: 1100px) 30vw, 26vw"
+              />
+            </figure>
+            <div className="technical-practice-column">
+              <TechnicalGroup
+                title="Recursos digitais"
+                entries={profile.digitalResources}
+              />
+              <TechnicalGroup
+                title="Protocolos de trabalho"
+                entries={profile.clinicalProtocols}
+              />
+            </div>
           </div>
         </div>
       </section>
