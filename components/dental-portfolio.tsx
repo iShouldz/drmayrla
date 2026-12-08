@@ -9,12 +9,13 @@ import {
   ArrowUpRight,
   Camera,
   Check,
-  Mail,
+  Maximize2,
   Menu,
+  Minimize2,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 import {
   Dialog,
   DialogContent,
@@ -64,6 +65,7 @@ type ClinicalCase = {
   materials: string;
   protocol: string;
   prognosis: string;
+  videos?: string[];
 };
 
 const filters = [
@@ -84,6 +86,7 @@ export function DentalPortfolio({
   const [activeFilter, setActiveFilter] = useState("Todos");
   const [selectedCase, setSelectedCase] = useState<ClinicalCase | null>(null);
   const [caseView, setCaseView] = useState(0);
+  const [isImageFullscreen, setIsImageFullscreen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const visibleCases = useMemo(
@@ -97,6 +100,7 @@ export function DentalPortfolio({
   const openCase = (item: ClinicalCase) => {
     setSelectedCase(item);
     setCaseView(0);
+    setIsImageFullscreen(false);
   };
 
   const caseImages = selectedCase
@@ -109,6 +113,10 @@ export function DentalPortfolio({
         ]
     : [];
   const imageForView = caseImages[caseView] || "";
+  const hasCaseVideos = Boolean(selectedCase?.videos?.some((video) => video.trim()));
+  const caseVideoEmbeds = (selectedCase?.videos ?? [])
+    .map(getYouTubeEmbedUrl)
+    .filter((embedUrl): embedUrl is string => Boolean(embedUrl));
 
   const changeCaseImage = (direction: number) => {
     setCaseView(
@@ -460,12 +468,19 @@ export function DentalPortfolio({
 
       <Dialog
         open={!!selectedCase}
-        onOpenChange={(open) => !open && setSelectedCase(null)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedCase(null);
+            setIsImageFullscreen(false);
+          }
+        }}
       >
-        <DialogContent className="case-dialog">
+        <DialogContent
+          className={cn("case-dialog", isImageFullscreen && "case-dialog-fullscreen")}
+        >
           {selectedCase && (
             <>
-              <DialogHeader className="dialog-heading">
+              <DialogHeader className={cn("dialog-heading", isImageFullscreen && "sr-only")}>
                 <p className="eyebrow">
                   {selectedCase.specialty} · {selectedCase.duration}
                 </p>
@@ -482,9 +497,18 @@ export function DentalPortfolio({
                       src={imageForView}
                       alt={`Imagem ${caseView + 1} de ${caseImages.length}: ${selectedCase.title}`}
                       fill
-                      sizes="(max-width: 760px) 90vw, 42vw"
+                      sizes={isImageFullscreen ? "100vw" : "(max-width: 760px) 90vw, 42vw"}
                       className="case-image"
                     />
+                    <button
+                      type="button"
+                      className="image-fullscreen-toggle"
+                      onClick={() => setIsImageFullscreen((current) => !current)}
+                      aria-label={isImageFullscreen ? "Sair da tela cheia" : "Expandir imagem em tela cheia"}
+                    >
+                      {isImageFullscreen ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
+                      <span>{isImageFullscreen ? "Sair da tela cheia" : "Tela cheia"}</span>
+                    </button>
                     <div className="carousel-controls">
                       <button
                         type="button"
@@ -536,6 +560,7 @@ export function DentalPortfolio({
                     <TabsList className="case-tabs">
                       <TabsTrigger value="resumo">Resumo do caso</TabsTrigger>
                       <TabsTrigger value="tecnica">Ficha técnica</TabsTrigger>
+                      {hasCaseVideos && <TabsTrigger value="videos">Vídeos</TabsTrigger>}
                     </TabsList>
                     <TabsContent value="resumo" className="tab-panel">
                       <div className="case-content-block">
@@ -587,6 +612,18 @@ export function DentalPortfolio({
                         value={selectedCase.prognosis}
                       />
                     </TabsContent>
+                    {hasCaseVideos && (
+                      <TabsContent value="videos" className="tab-panel">
+                        <p className="eyebrow">Vídeos do procedimento</p>
+                        {caseVideoEmbeds.length > 0 ? (
+                          <ProcedureVideos sources={caseVideoEmbeds} />
+                        ) : (
+                          <p className="procedure-videos-empty">
+                            Os links cadastrados não são endereços válidos do YouTube.
+                          </p>
+                        )}
+                      </TabsContent>
+                    )}
                   </Tabs>
                 </div>
               </div>
@@ -595,6 +632,56 @@ export function DentalPortfolio({
         </DialogContent>
       </Dialog>
     </main>
+  );
+}
+
+function getYouTubeEmbedUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") return null;
+
+    const host = url.hostname.toLowerCase();
+    const path = url.pathname.split("/").filter(Boolean);
+    let videoId: string | null = null;
+
+    if (host === "youtu.be") {
+      videoId = path[0] ?? null;
+    } else if (
+      ["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)
+    ) {
+      if (path[0] === "watch") {
+        videoId = url.searchParams.get("v");
+      } else if (["embed", "shorts", "live"].includes(path[0] ?? "")) {
+        videoId = path[1] ?? null;
+      }
+    }
+
+    if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return null;
+    return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+  } catch {
+    return null;
+  }
+}
+
+function ProcedureVideos({ sources }: { sources: string[] }) {
+  return (
+    <div className="procedure-videos">
+      {sources.map((source, index) => (
+        <figure className="procedure-video" key={`${source}-${index}`}>
+          <div className="procedure-video-frame">
+            <iframe
+              src={source}
+              title={`Vídeo do procedimento ${index + 1}`}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+          <figcaption>Vídeo {String(index + 1).padStart(2, "0")}</figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }
 

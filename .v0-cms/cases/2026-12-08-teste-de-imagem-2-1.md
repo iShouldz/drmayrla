@@ -2,9 +2,9 @@
 title: Teste de imagem 2
 specialty: Reabilitação Oral
 duration: Teste de imagem 2
-image: /v0-cms/cases/SAVE_20240227_134751~~.jpg
+image: /v0-cms/cases/ScreenShot-2024-4-18_1-17-5.webp
 tags:
-  - sTeste de imagem 2
+  - Teste de imagem 2
 patientSummary: Teste de imagem 2
 diagnosis: Teste de imagem 2
 dentalElements: Teste de imagem 2
