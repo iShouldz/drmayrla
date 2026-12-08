@@ -134,7 +134,7 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .about-principles span { display: flex; align-items: center; gap: 7px; font-size: 9px; }
 .about-principles svg { width: 12px; height: 12px; color: var(--primary); }
 
-.technical-practice-section { scroll-margin-top: 82px; padding-block: 48px 0; background: var(--primary); color: var(--background); }
+.technical-practice-section { scroll-margin-top: 82px; padding-block: 48px 44px; background: var(--primary); color: var(--background); }
 .technical-practice-inner { width: min(1040px, calc(100% - 64px)); margin-inline: auto; }
 .technical-practice-intro { margin-bottom: 33px; }
 .technical-practice-heading { max-width: 620px; }
@@ -145,7 +145,7 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .technical-practice-summary { grid-area: summary; align-self: start; max-width: 285px; margin: 0; font-size: 14px; line-height: 1.7; opacity: .82; }
 .technical-practice-portrait { position: relative; isolation: isolate; grid-area: portrait; align-self: end; width: min(340px, calc(100% + 24px)); margin: 0; }
 .technical-practice-portrait::before { content: ""; position: absolute; inset: 8% 2% 0; z-index: 0; background: url("/images/dental-surgeon-cutout.png") center bottom / contain no-repeat; filter: blur(24px) brightness(0) invert(1); opacity: .12; transform: scale(1.05); pointer-events: none; }
-.technical-practice-portrait img { position: relative; z-index: 1; display: block; width: 100%; height: auto; object-fit: contain; object-position: center bottom; transform: scale(1.03); transform-origin: center bottom; filter: drop-shadow(0 0 16px rgba(250,249,246,.1)); }
+.technical-practice-portrait img { position: relative; z-index: 1; display: block; width: 100%; height: auto; object-fit: contain; object-position: center bottom; transform: translateY(44px) scale(1.12); transform-origin: center bottom; filter: drop-shadow(0 0 16px rgba(250,249,246,.1)); }
 .technical-practice-caption { position: absolute; top: 10px; left: 0; z-index: 2; padding: 7px 9px; border: 1px solid rgba(250,249,246,.24); color: var(--background); font-size: 10px; line-height: 1.35; letter-spacing: .08em; }
 .technical-practice-cards { grid-area: cards; align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(224px, 1fr)); align-items: stretch; gap: 20px; }
 .technical-practice-card { min-width: 0; padding: 20px; border: 1px solid rgba(250,249,246,.22); border-radius: 4px; }
@@ -299,12 +299,13 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .case-title-button h3 { font-size: 27px; }
   .case-disclaimer { margin-top: 31px; text-align: left; }
   .about-inner { grid-template-columns: 1fr; gap: 55px; padding-block: 77px; }
-  .technical-practice-section { scroll-margin-top: 70px; padding-block: 76px 0; }
+  .technical-practice-section { scroll-margin-top: 70px; padding-block: 76px 40px; }
   .technical-practice-intro { margin-bottom: 30px; }
   .technical-practice-heading h2 { width: auto; margin-top: 18px; font-size: clamp(39px, 10vw, 54px); }
   .technical-practice-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "summary" "cards" "portrait"; gap: 28px; }
   .technical-practice-summary { max-width: 440px; font-size: 15px; }
   .technical-practice-portrait { justify-self: center; width: min(90vw, 340px); }
+  .technical-practice-portrait img { transform: translateY(40px) scale(1.12); }
   .technical-practice-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 16px; }
   .technical-practice-card { padding: 20px; }
   .technical-practice-card h3 { margin-bottom: 14px; font-size: 22px; }

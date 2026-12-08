@@ -96,7 +96,8 @@ export function DentalPortfolio({
     };
 
     document.addEventListener("fullscreenchange", syncFullscreenState);
-    return () => document.removeEventListener("fullscreenchange", syncFullscreenState);
+    return () =>
+      document.removeEventListener("fullscreenchange", syncFullscreenState);
   }, []);
 
   const toggleImageFullscreen = async () => {
@@ -139,7 +140,9 @@ export function DentalPortfolio({
         ]
     : [];
   const imageForView = caseImages[caseView] || "";
-  const hasCaseVideos = Boolean(selectedCase?.videos?.some((video) => video.trim()));
+  const hasCaseVideos = Boolean(
+    selectedCase?.videos?.some((video) => video.trim()),
+  );
   const caseVideoEmbeds = (selectedCase?.videos ?? [])
     .map(getYouTubeEmbedUrl)
     .filter((embedUrl): embedUrl is string => Boolean(embedUrl));
@@ -386,8 +389,8 @@ export function DentalPortfolio({
           </header>
           <div className="technical-practice-layout">
             <p className="technical-practice-summary">
-              Materiais, equipamentos e protocolos escolhidos para orientar
-              cada etapa com evidência, atenção e segurança.
+              Materiais, equipamentos e protocolos escolhidos para orientar cada
+              etapa com evidência, atenção e segurança.
             </p>
             <div className="technical-practice-cards">
               <TechnicalGroup
@@ -408,9 +411,6 @@ export function DentalPortfolio({
               />
             </div>
             <figure className="technical-practice-portrait">
-              <figcaption className="technical-practice-caption">
-                PRÁTICA CLÍNICA<br />EVIDÊNCIA
-              </figcaption>
               <Image
                 src="/images/dental-surgeon-cutout.png"
                 alt="Retrato profissional da Dra. Mayrla Milene."
@@ -552,17 +552,33 @@ export function DentalPortfolio({
                       src={imageForView}
                       alt={`Imagem ${caseView + 1} de ${caseImages.length}: ${selectedCase.title}`}
                       fill
-                      sizes={isImageFullscreen ? "100vw" : "(max-width: 760px) 90vw, 42vw"}
+                      sizes={
+                        isImageFullscreen
+                          ? "100vw"
+                          : "(max-width: 760px) 90vw, 42vw"
+                      }
                       className="case-image"
                     />
                     <button
                       type="button"
                       className="image-fullscreen-toggle"
                       onClick={toggleImageFullscreen}
-                      aria-label={isImageFullscreen ? "Sair da tela cheia" : "Expandir imagem em tela cheia"}
+                      aria-label={
+                        isImageFullscreen
+                          ? "Sair da tela cheia"
+                          : "Expandir imagem em tela cheia"
+                      }
                     >
-                      {isImageFullscreen ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
-                      <span>{isImageFullscreen ? "Sair da tela cheia" : "Tela cheia"}</span>
+                      {isImageFullscreen ? (
+                        <Minimize2 aria-hidden="true" />
+                      ) : (
+                        <Maximize2 aria-hidden="true" />
+                      )}
+                      <span>
+                        {isImageFullscreen
+                          ? "Sair da tela cheia"
+                          : "Tela cheia"}
+                      </span>
                     </button>
                     <div className="carousel-controls">
                       <button
@@ -615,7 +631,9 @@ export function DentalPortfolio({
                     <TabsList className="case-tabs">
                       <TabsTrigger value="resumo">Resumo do caso</TabsTrigger>
                       <TabsTrigger value="tecnica">Ficha técnica</TabsTrigger>
-                      {hasCaseVideos && <TabsTrigger value="videos">Vídeos</TabsTrigger>}
+                      {hasCaseVideos && (
+                        <TabsTrigger value="videos">Vídeos</TabsTrigger>
+                      )}
                     </TabsList>
                     <TabsContent value="resumo" className="tab-panel">
                       <div className="case-content-block">
@@ -674,7 +692,8 @@ export function DentalPortfolio({
                           <ProcedureVideos sources={caseVideoEmbeds} />
                         ) : (
                           <p className="procedure-videos-empty">
-                            Os links cadastrados não são endereços válidos do YouTube.
+                            Os links cadastrados não são endereços válidos do
+                            YouTube.
                           </p>
                         )}
                       </TabsContent>
@@ -702,7 +721,13 @@ function getYouTubeEmbedUrl(value: string): string | null {
     if (host === "youtu.be") {
       videoId = path[0] ?? null;
     } else if (
-      ["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)
+      [
+        "youtube.com",
+        "www.youtube.com",
+        "m.youtube.com",
+        "youtube-nocookie.com",
+        "www.youtube-nocookie.com",
+      ].includes(host)
     ) {
       if (path[0] === "watch") {
         videoId = url.searchParams.get("v");
