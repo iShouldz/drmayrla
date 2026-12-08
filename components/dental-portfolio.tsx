@@ -31,6 +31,7 @@ type Profile = {
   headline: string;
   introduction: string;
   portrait: string;
+  curriculum?: string;
   whatsapp: string;
   email: string;
   linkedin: string;
@@ -449,6 +450,11 @@ export function DentalPortfolio({
             © {new Date().getFullYear()} {profile.name}. Todos os direitos
             reservados.
           </span>
+          {profile.curriculum ? (
+            <a href={profile.curriculum} download>
+              Baixar currículo clínico <ArrowUpRight aria-hidden="true" />
+            </a>
+          ) : null}
         </div>
       </footer>
 

@@ -3,6 +3,10 @@ media:
     label: Imagens do portfólio
     input: public
     output: /
+  - name: documents
+    label: Documentos profissionais
+    input: public/documents
+    output: /documents
 
 content:
   - name: cases
@@ -140,6 +144,15 @@ content:
         options:
           media: portfolio
           path: public/v0-cms/profile
+      - name: curriculum
+        label: Currículo profissional (PDF)
+        type: file
+        required: false
+        options:
+          media: documents
+          extensions:
+            - pdf
+            - txt
       - name: whatsapp
         label: WhatsApp com código do país
         type: string
