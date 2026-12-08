@@ -372,27 +372,40 @@ export function DentalPortfolio({
         </div>
       </section>
 
-      <section
-        className="technical-practice-section section-wrap"
-        id="atuacao-tecnica"
-      >
-        <div className="technical-practice-grid">
-          <TechnicalGroup
-            title="Materiais clínicos"
-            entries={profile.clinicalMaterials}
-          />
-          <TechnicalGroup
-            title="Motores & equipamentos"
-            entries={profile.motorsAndEquipment}
-          />
-          <TechnicalGroup
-            title="Recursos digitais"
-            entries={profile.digitalResources}
-          />
-          <TechnicalGroup
-            title="Protocolos de trabalho"
-            entries={profile.clinicalProtocols}
-          />
+      <section className="technical-practice-section" id="atuacao-tecnica">
+        <div className="technical-practice-inner section-wrap">
+          <header className="technical-practice-intro">
+            <div className="technical-practice-heading">
+              <p className="eyebrow">Atuação técnica · Bastidores do cuidado</p>
+              <h2>
+                Precisão que começa
+                <br />
+                <em>antes do procedimento.</em>
+              </h2>
+            </div>
+            <p className="technical-practice-summary">
+              Materiais, equipamentos e protocolos escolhidos para orientar
+              cada etapa com evidência, atenção e segurança.
+            </p>
+          </header>
+          <div className="technical-practice-grid">
+            <TechnicalGroup
+              title="Materiais clínicos"
+              entries={profile.clinicalMaterials}
+            />
+            <TechnicalGroup
+              title="Motores & equipamentos"
+              entries={profile.motorsAndEquipment}
+            />
+            <TechnicalGroup
+              title="Recursos digitais"
+              entries={profile.digitalResources}
+            />
+            <TechnicalGroup
+              title="Protocolos de trabalho"
+              entries={profile.clinicalProtocols}
+            />
+          </div>
         </div>
       </section>
 
@@ -754,7 +767,6 @@ function TechnicalGroup({
   if (!entries.length) return null;
   return (
     <article className="technical-practice-card">
-      <p className="eyebrow">Especificações</p>
       <h3>{title}</h3>
       <ul>
         {entries.map((entry) => (
