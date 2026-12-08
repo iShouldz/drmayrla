@@ -383,28 +383,42 @@ export function DentalPortfolio({
                 <em>antes do procedimento.</em>
               </h2>
             </div>
+          </header>
+          <div className="technical-practice-layout">
             <p className="technical-practice-summary">
               Materiais, equipamentos e protocolos escolhidos para orientar
               cada etapa com evidência, atenção e segurança.
             </p>
-          </header>
-          <div className="technical-practice-grid">
-            <TechnicalGroup
-              title="Materiais clínicos"
-              entries={profile.clinicalMaterials}
-            />
-            <TechnicalGroup
-              title="Motores & equipamentos"
-              entries={profile.motorsAndEquipment}
-            />
-            <TechnicalGroup
-              title="Recursos digitais"
-              entries={profile.digitalResources}
-            />
-            <TechnicalGroup
-              title="Protocolos de trabalho"
-              entries={profile.clinicalProtocols}
-            />
+            <div className="technical-practice-cards">
+              <TechnicalGroup
+                title="Materiais clínicos"
+                entries={profile.clinicalMaterials}
+              />
+              <TechnicalGroup
+                title="Recursos digitais"
+                entries={profile.digitalResources}
+              />
+              <TechnicalGroup
+                title="Motores & equipamentos"
+                entries={profile.motorsAndEquipment}
+              />
+              <TechnicalGroup
+                title="Protocolos de trabalho"
+                entries={profile.clinicalProtocols}
+              />
+            </div>
+            <figure className="technical-practice-portrait">
+              <figcaption className="technical-practice-caption">
+                PRÁTICA CLÍNICA<br />EVIDÊNCIA
+              </figcaption>
+              <Image
+                src="/images/dental-surgeon-cutout.png"
+                alt="Retrato profissional da Dra. Mayrla Milene."
+                width={1280}
+                height={2048}
+                sizes="(max-width: 760px) 82vw, (max-width: 1100px) 32vw, 22vw"
+              />
+            </figure>
           </div>
         </div>
       </section>
