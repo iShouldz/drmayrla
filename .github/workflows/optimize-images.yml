@@ -14,9 +14,13 @@ on:
 permissions:
   contents: write
 
+# Enfileira execuções na mesma branch para evitar conflito entre uploads seguidos
+concurrency:
+  group: optimize-images-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   convert-webp:
-    # Evita loop infinito ignorando commits feitos pelo próprio bot
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
 
@@ -29,15 +33,21 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Instalar sharp e converter imagens
+      - name: Instalar sharp
+        run: npm install --no-save sharp
+
+      - name: Sincronizar commits recentes e converter imagens
         run: |
-          npm install --no-save sharp
+          git pull --rebase origin main
           node scripts/optimize-images.mjs
 
-      - name: Commit das imagens otimizadas
+      - name: Commit e push das imagens otimizadas
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/v0-cms .v0-cms
-          git diff --staged --quiet || git commit -m "chore: converte imagens enviadas para WebP"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: converte imagens enviadas para WebP"
+            git pull --rebase origin main
+            git push
+          fi
