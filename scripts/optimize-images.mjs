@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const UPLOADS_DIR = 'public/uploads';
+const UPLOADS_DIR = 'public/v0-cms';
 const CMS_DIR = '.v0-cms';
 const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png']);
 
@@ -26,8 +26,8 @@ async function run() {
 
     await sharp(filePath)
       .rotate() // Preserva orientação EXIF de fotos de celular
-      .resize({ width: 1600, withoutEnlargement: true })
-      .webp({ quality: 82 })
+      .resize({ width: 1200, withoutEnlargement: true })
+      .webp({ quality: 78 })
       .toFile(webpPath);
 
     fs.unlinkSync(filePath);
