@@ -1,0 +1,202 @@
+media:
+  - name: portfolio
+    label: Imagens do portfólio
+    input: public
+    output: /
+
+content:
+  - name: cases
+    label: Casos clínicos
+    type: collection
+    path: .v0-cms/cases
+    operations:
+      create: true
+      rename: true
+      delete: false
+    fields:
+      - name: title
+        label: Título do caso
+        type: string
+        required: true
+      - name: specialty
+        label: Especialidade
+        type: select
+        required: true
+        options:
+          values:
+            - Reabilitação Oral
+            - Estética
+            - Endodontia
+            - Clínica Geral
+      - name: duration
+        label: Duração do tratamento
+        type: string
+        required: true
+      - name: image
+        label: Imagem principal
+        type: image
+        required: true
+        options:
+          media: portfolio
+          path: public/v0-cms/cases
+      - name: gallery
+        label: Galeria de imagens
+        type: image
+        required: false
+        options:
+          media: portfolio
+          path: public/v0-cms/cases
+          multiple:
+            max: 12
+      - name: beforeImage
+        label: Imagem inicial
+        type: image
+        required: false
+        options:
+          media: portfolio
+          path: public/v0-cms/cases
+      - name: radiographImage
+        label: Radiografia
+        type: image
+        required: false
+        options:
+          media: portfolio
+          path: public/v0-cms/cases
+      - name: tags
+        label: Temas do caso
+        type: string
+        list: true
+        required: true
+      - name: patientSummary
+        label: Resumo para pacientes
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+      - name: body
+        label: Relato detalhado do caso
+        type: rich-text
+        required: false
+        options:
+          format: markdown
+          media: portfolio
+      - name: diagnosis
+        label: Diagnóstico
+        type: string
+        required: true
+      - name: dentalElements
+        label: Elementos dentais
+        type: string
+        required: true
+      - name: materials
+        label: Materiais utilizados
+        type: string
+        required: true
+      - name: protocol
+        label: Protocolo clínico
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+      - name: prognosis
+        label: Prognóstico
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+
+  - name: profile
+    label: Perfil profissional
+    type: file
+    path: .v0-cms/profile/marina-almeida.md
+    operations: false
+    fields:
+      - name: name
+        label: Nome profissional
+        type: string
+        required: true
+      - name: cro
+        label: CRO
+        type: string
+        required: true
+      - name: role
+        label: Cargo profissional
+        type: string
+        required: true
+      - name: headline
+        label: Frase de apresentação
+        type: string
+        required: true
+      - name: introduction
+        label: Apresentação
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+      - name: portrait
+        label: Foto profissional
+        type: image
+        required: true
+        options:
+          media: portfolio
+          path: public/v0-cms/profile
+      - name: whatsapp
+        label: WhatsApp com código do país
+        type: string
+        required: true
+      - name: email
+        label: E-mail de contato
+        type: string
+        required: true
+      - name: linkedin
+        label: LinkedIn
+        type: string
+        required: true
+      - name: instagram
+        label: Instagram
+        type: string
+        required: true
+      - name: location
+        label: Localização
+        type: string
+        required: true
+      - name: education
+        label: Graduação
+        type: string
+        list: true
+        required: true
+      - name: specializations
+        label: Especializações
+        type: string
+        list: true
+        required: true
+      - name: immersionCourses
+        label: Cursos de imersão
+        type: string
+        list: true
+        required: true
+      - name: competencies
+        label: Competências clínicas
+        type: string
+        list: true
+        required: true
+      - name: clinicalMaterials
+        label: Materiais clínicos
+        type: string
+        list: true
+        required: false
+      - name: motorsAndEquipment
+        label: Motores e equipamentos
+        type: string
+        list: true
+        required: false
+      - name: digitalResources
+        label: Recursos digitais
+        type: string
+        list: true
+        required: false
+      - name: clinicalProtocols
+        label: Protocolos clínicos
+        type: string
+        list: true
+        required: false
