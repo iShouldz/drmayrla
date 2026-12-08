@@ -16,7 +16,7 @@ content:
     operations:
       create: true
       rename: true
-      delete: false
+      delete: true
     fields:
       - name: title
         label: Título do caso
