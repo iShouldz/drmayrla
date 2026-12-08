@@ -219,13 +219,11 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .image-fullscreen-toggle svg { width: 18px; height: 18px; }
 .image-fullscreen-toggle:hover { background: var(--primary); color: var(--background); }
 .image-fullscreen-toggle:focus-visible, .carousel-controls button:focus-visible, .gallery-controls button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-.case-dialog.case-dialog-fullscreen { position: fixed; inset: 0; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; transform: none; translate: none; --tw-translate-x: 0; --tw-translate-y: 0; display: flex; flex-direction: column; gap: 0; overflow: hidden; padding: 16px; border: 0; background: var(--background); color: var(--foreground); overscroll-behavior: contain; }
-.case-dialog-fullscreen .dialog-layout { display: flex; flex: 1 1 auto; min-height: 0; align-items: stretch; gap: 0; }
-.case-dialog-fullscreen .dialog-gallery { display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; flex-direction: column; }
-.case-dialog-fullscreen .dialog-details { display: none; }
-.case-dialog-fullscreen .dialog-main-image { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
-.case-dialog-fullscreen .dialog-main-image .case-image { object-fit: contain; }
-.case-dialog-fullscreen .gallery-controls { flex: 0 0 auto; justify-content: center; padding-block: 12px 2px; }
+.dialog-main-image:fullscreen { width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; background: var(--foreground); }
+.dialog-main-image:fullscreen::backdrop { background: var(--foreground); }
+.dialog-main-image:fullscreen .case-image { object-fit: contain; transform: none; transition: none; }
+.dialog-main-image:fullscreen .image-fullscreen-toggle { top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); }
+.dialog-main-image:fullscreen .carousel-controls { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
 .procedure-videos { display: flex; flex-direction: column; gap: 18px; }
 .procedure-video { margin: 0; border: 1px solid var(--border); background: var(--card); }
 .procedure-video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--card); }
