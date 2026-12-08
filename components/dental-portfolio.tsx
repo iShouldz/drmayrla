@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDownRight,
   ArrowLeft,
@@ -88,6 +88,32 @@ export function DentalPortfolio({
   const [caseView, setCaseView] = useState(0);
   const [isImageFullscreen, setIsImageFullscreen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mainImageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const syncFullscreenState = () => {
+      setIsImageFullscreen(document.fullscreenElement === mainImageRef.current);
+    };
+
+    document.addEventListener("fullscreenchange", syncFullscreenState);
+    return () => document.removeEventListener("fullscreenchange", syncFullscreenState);
+  }, []);
+
+  const toggleImageFullscreen = async () => {
+    const imageFrame = mainImageRef.current;
+    if (!imageFrame) return;
+
+    if (document.fullscreenElement === imageFrame) {
+      await document.exitFullscreen();
+      return;
+    }
+
+    try {
+      await imageFrame.requestFullscreen();
+    } catch {
+      setIsImageFullscreen(false);
+    }
+  };
 
   const visibleCases = useMemo(
     () =>
@@ -162,9 +188,11 @@ export function DentalPortfolio({
           </a>
         </nav>
         <div className="header-actions">
-          <a className="curriculum-link" href="#formacao">
-            Currículo clínico <ArrowDownRight aria-hidden="true" />
-          </a>
+          {profile.curriculum ? (
+            <a className="curriculum-link" href={profile.curriculum} download>
+              Baixar currículo <ArrowDownRight aria-hidden="true" />
+            </a>
+          ) : null}
           <a
             className="button button-dark header-booking"
             href={`https://wa.me/${profile.whatsapp}`}
@@ -379,9 +407,11 @@ export function DentalPortfolio({
           <div className="credentials-label">
             <span>CURRÍCULO CLÍNICO</span>
             <span>{profile.cro}</span>
-            <a href={`mailto:${profile.email}`} className="text-link">
-              Solicitar currículo completo <ArrowUpRight aria-hidden="true" />
-            </a>
+            {profile.curriculum ? (
+              <a href={profile.curriculum} download className="text-link">
+                Baixar currículo clínico <ArrowDownRight aria-hidden="true" />
+              </a>
+            ) : null}
           </div>
           <div className="credentials-content">
             <CredentialGroup title="Graduação" entries={profile.education} />
@@ -475,12 +505,10 @@ export function DentalPortfolio({
           }
         }}
       >
-        <DialogContent
-          className={cn("case-dialog", isImageFullscreen && "case-dialog-fullscreen")}
-        >
+        <DialogContent className="case-dialog">
           {selectedCase && (
             <>
-              <DialogHeader className={cn("dialog-heading", isImageFullscreen && "sr-only")}>
+              <DialogHeader className="dialog-heading">
                 <p className="eyebrow">
                   {selectedCase.specialty} · {selectedCase.duration}
                 </p>
@@ -492,7 +520,7 @@ export function DentalPortfolio({
               </DialogHeader>
               <div className="dialog-layout">
                 <div className="dialog-gallery">
-                  <div className="dialog-main-image">
+                  <div className="dialog-main-image" ref={mainImageRef}>
                     <Image
                       src={imageForView}
                       alt={`Imagem ${caseView + 1} de ${caseImages.length}: ${selectedCase.title}`}
@@ -503,7 +531,7 @@ export function DentalPortfolio({
                     <button
                       type="button"
                       className="image-fullscreen-toggle"
-                      onClick={() => setIsImageFullscreen((current) => !current)}
+                      onClick={toggleImageFullscreen}
                       aria-label={isImageFullscreen ? "Sair da tela cheia" : "Expandir imagem em tela cheia"}
                     >
                       {isImageFullscreen ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
