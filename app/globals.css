@@ -35,7 +35,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--background); }
+html { scroll-behavior: smooth; scroll-padding-top: 66px; background: var(--background); }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-jakarta), sans-serif; font-size: 14px; line-height: 1.6; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
@@ -43,19 +43,26 @@ button { color: inherit; font: inherit; }
 ::selection { background: var(--primary); color: var(--background); }
 
 .section-wrap { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
-.site-header { height: 82px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; position: sticky; top: 0; z-index: 20; background: var(--background); border-bottom: 1px solid var(--border); }
+.site-header { height: 66px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: sticky; top: 0; z-index: 20; background: var(--background); border-bottom: 1px solid var(--border); }
 .brand, .footer-brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.site-header .brand { gap: 10px; }
+.site-header .brand-monogram { font-size: 28px; }
+.site-header .brand-copy strong { font-size: 10px; }
+.site-header .brand-copy small { font-size: 8px; }
+
 .brand-monogram { font-family: var(--font-playfair), serif; font-size: 33px; line-height: 1; letter-spacing: -3px; }
 .brand-monogram span { color: var(--primary); }
 .brand-copy, .footer-brand > div { display: flex; flex-direction: column; line-height: 1.4; }
 .brand-copy strong, .footer-brand strong { font-size: 12px; font-weight: 600; letter-spacing: -.02em; }
 .brand-copy small, .footer-brand small { color: var(--foreground); opacity: .58; font-size: 10px; letter-spacing: .04em; }
-.desktop-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); }
-.desktop-nav a, .curriculum-link { font-size: 11px; font-weight: 500; transition: opacity .2s ease; }
-.curriculum-link { border: 1px solid var(--border); padding: 9px 11px; }
+.desktop-nav { display: flex; align-items: center; gap: clamp(16px, 1.65vw, 24px); }
+.desktop-nav a, .curriculum-link { font-size: 9px; font-weight: 500; transition: opacity .2s ease; }
+.curriculum-link { border: 1px solid var(--border); padding: 6px 8px; }
 .desktop-nav a:hover, .curriculum-link:hover, .footer-links a:hover { opacity: .58; }
-.header-actions { display: flex; align-items: center; gap: 20px; }
-.curriculum-link { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.header-actions { display: flex; align-items: center; gap: 14px; }
+.curriculum-link { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.site-header .header-booking { min-height: 32px; padding: 8px 10px; gap: 7px; font-size: 9px; }
+
 .curriculum-link svg, .button svg, .text-link svg, .footer-links svg, .footer-bottom svg { width: 14px; height: 14px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 13px 17px; min-height: 44px; font-size: 11px; font-weight: 600; transition: background .2s ease, color .2s ease, transform .2s ease; }
 .button:hover { transform: translateY(-2px); }
@@ -131,25 +138,25 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .about-principles span { display: flex; align-items: center; gap: 7px; font-size: 9px; }
 .about-principles svg { width: 12px; height: 12px; color: var(--primary); }
 
-.technical-practice-section { scroll-margin-top: 82px; padding-block: 48px 0; background: var(--primary); color: var(--background); }
-.technical-practice-inner { width: min(1040px, calc(100% - 40px)); margin-inline: auto; }
-.technical-practice-intro { margin-bottom: 30px; }
-.technical-practice-heading { max-width: 710px; }
+.technical-practice-section { scroll-margin-top: 66px; padding-block: 44px 0; background: var(--primary); color: var(--background); }
+.technical-practice-inner { width: min(936px, calc(100% - 40px)); margin-inline: auto; }
+.technical-practice-intro { margin-bottom: 33px; }
+.technical-practice-heading { max-width: 620px; }
 .technical-practice-heading .eyebrow { opacity: .72; }
-.technical-practice-heading h2 { width: min(710px, calc(100vw - 48px)); margin: 18px 0 0; font-size: clamp(42px, 4vw, 58px); line-height: 1.06; text-wrap: balance; }
+.technical-practice-heading h2 { width: min(620px, calc(100vw - 48px)); margin: 10px 0 0; font-size: clamp(42px, 3.63vw, 50px); line-height: .99; text-wrap: balance; }
 .technical-practice-heading h2 em { color: var(--background); font-weight: 400; }
-.technical-practice-layout { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.95fr); grid-template-rows: auto auto; grid-template-areas: "summary cards" "portrait cards"; align-items: stretch; column-gap: 36px; row-gap: 28px; }
-.technical-practice-summary { grid-area: summary; max-width: 340px; margin: 0; font-size: 15px; line-height: 1.7; opacity: .82; }
-.technical-practice-portrait { position: relative; isolation: isolate; grid-area: portrait; align-self: end; width: min(100%, 300px); margin: 0; }
+.technical-practice-layout { display: grid; grid-template-columns: minmax(0, .47fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "summary cards" "portrait cards"; align-items: start; column-gap: 36px; row-gap: 40px; }
+.technical-practice-summary { grid-area: summary; max-width: 285px; margin: 0; font-size: 12px; line-height: 1.6; opacity: .82; }
+.technical-practice-portrait { position: relative; isolation: isolate; grid-area: portrait; align-self: start; width: min(100%, 300px); margin: 0; }
 .technical-practice-portrait::before { content: ""; position: absolute; inset: 8% 2% 0; z-index: 0; background: url("/images/dental-surgeon-cutout.png") center bottom / contain no-repeat; filter: blur(24px); opacity: .34; transform: scale(1.04); pointer-events: none; }
-.technical-practice-portrait img { position: relative; z-index: 1; display: block; width: 100%; height: auto; object-fit: contain; object-position: center bottom; }
+.technical-practice-portrait img { position: relative; z-index: 1; display: block; width: 100%; height: auto; object-fit: contain; object-position: center bottom; transform: scale(1.03); transform-origin: center bottom; }
 .technical-practice-caption { position: absolute; top: 10px; left: 0; z-index: 2; padding: 7px 9px; border: 1px solid rgba(250,249,246,.24); color: var(--background); font-size: 9px; line-height: 1.35; letter-spacing: .08em; }
-.technical-practice-cards { grid-area: cards; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(250px, 1fr)); align-items: stretch; gap: 20px; }
-.technical-practice-card { min-width: 0; padding: 20px; border: 1px solid rgba(250,249,246,.22); border-radius: 4px; }
-.technical-practice-card h3 { margin: 0 0 15px; font-family: var(--font-playfair), Georgia, serif; font-size: 22px; line-height: 1.3; font-weight: 400; }
-.technical-practice-card ul { display: flex; flex-direction: column; gap: 10px; padding: 0; margin: 0; list-style: none; }
-.technical-practice-card li { padding-left: 13px; font-size: 14px; line-height: 1.55; opacity: .82; }
-.technical-practice-card li::before { content: "—"; margin-left: -13px; margin-right: 6px; color: var(--background); opacity: .7; }
+.technical-practice-cards { grid-area: cards; align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(224px, 1fr)); align-items: stretch; gap: 16px; }
+.technical-practice-card { min-width: 0; padding: 14px 18px; border: 1px solid rgba(250,249,246,.22); border-radius: 4px; }
+.technical-practice-card h3 { margin: 0 0 18px; font-family: var(--font-playfair), Georgia, serif; font-size: 20px; line-height: 1.25; font-weight: 400; }
+.technical-practice-card ul { display: flex; flex-direction: column; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.technical-practice-card li { padding-left: 11px; font-size: 12px; line-height: 1.3; opacity: .82; }
+.technical-practice-card li::before { content: "—"; margin-left: -11px; margin-right: 5px; color: var(--background); opacity: .7; }
 .technical-disclaimer { max-width: 630px; margin: 24px 0 0; font-size: 10px; line-height: 1.7; opacity: .55; }
 
 .credentials-section { padding-block: 115px 120px; }
@@ -254,7 +261,7 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .hero h1 { font-size: clamp(46px, 6vw, 68px); }
   .hero-stamp { right: -10px; width: 108px; height: 108px; }
   .about-inner, .credentials-layout { gap: 8%; }
-  .technical-practice-layout { grid-template-columns: minmax(220px, 1fr) minmax(0, 1.8fr); column-gap: 24px; }
+  .technical-practice-layout { grid-template-columns: minmax(220px, .47fr) minmax(0, 1fr); column-gap: 24px; }
 }
 @media (max-width: 760px) {
   .section-wrap { width: calc(100% - 40px); }
@@ -263,7 +270,7 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .brand-copy strong { font-size: 11px; }
   .brand-copy small { font-size: 9px; }
   .header-actions { margin-left: auto; }
-  .header-booking { min-height: 38px; padding: 9px 11px; gap: 8px; font-size: 9px; }
+  .site-header .header-booking { min-height: 38px; padding: 9px 11px; gap: 8px; font-size: 9px; }
   .curriculum-link { display: none; }
   .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .mobile-menu-toggle svg { width: 19px; height: 19px; }
@@ -304,6 +311,7 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .technical-practice-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 12px; }
   .technical-practice-card { padding: 20px; }
   .technical-practice-card h3 { margin-bottom: 14px; font-size: 22px; }
+  .technical-practice-card li { font-size: 14px; line-height: 1.45; }
   .about-detail { padding-left: 0; }
   .about-quote-mark { top: -21px; }
   .about-detail blockquote { font-size: 30px; }
