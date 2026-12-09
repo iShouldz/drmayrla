@@ -398,32 +398,59 @@ export function DentalPortfolio({
       <section className="credentials-section section-wrap" id="formacao">
         <div className="section-heading credentials-heading">
           <div>
-            <p className="eyebrow">Trajetória e prática</p>
-            <h2>Formação em movimento.</h2>
+            <p className="eyebrow">Formação & atualização</p>
+            <h2>Conhecimento que acompanha cada caso.</h2>
           </div>
+          <p className="credentials-intro">
+            Da graduação às imersões práticas, uma trajetória dedicada à
+            odontologia e ao cuidado em endodontia.
+          </p>
         </div>
         <div className="credentials-layout">
-          <div className="credentials-label">
-            <span>CURRÍCULO CLÍNICO</span>
-            <span>{profile.cro}</span>
+          <aside className="credentials-aside">
+            <div className="credentials-profile">
+              <p className="credentials-overline">Perfil profissional</p>
+              <p className="credentials-role">{profile.role}</p>
+              <p className="credentials-cro">{profile.cro}</p>
+            </div>
             {profile.curriculum ? (
-              <a href={profile.curriculum} download className="text-link">
-                Baixar currículo clínico <ArrowDownRight aria-hidden="true" />
+              <a
+                href={profile.curriculum}
+                download
+                className="credential-download"
+              >
+                <span>
+                  <small>Documento profissional</small>
+                  <strong>Baixar currículo clínico</strong>
+                </span>
+                <ArrowDownRight aria-hidden="true" />
               </a>
             ) : null}
-          </div>
+          </aside>
           <div className="credentials-content">
-            <CredentialGroup title="Graduação" entries={profile.education} />
             <CredentialGroup
+              step="01"
+              eyebrow="Base acadêmica"
+              title="Graduação"
+              entries={profile.education}
+            />
+            <CredentialGroup
+              step="02"
+              eyebrow="Aprofundamento"
               title="Pós-graduação & especializações"
               entries={profile.specializations}
             />
             <CredentialGroup
-              title="Cursos de imersão"
+              step="03"
+              eyebrow="Atualização prática"
+              title="Cursos e imersões"
               entries={profile.immersionCourses}
             />
             <div className="competencies">
-              <h3>Competências clínicas</h3>
+              <div>
+                <p className="credentials-overline">Conhecimentos aplicados</p>
+                <h3>Competências clínicas</h3>
+              </div>
               <div className="competency-tags">
                 {profile.competencies.map((skill) => (
                   <Badge variant="outline" key={skill}>
@@ -738,24 +765,35 @@ function ProcedureVideos({ sources }: { sources: string[] }) {
 }
 
 function CredentialGroup({
+  step,
+  eyebrow,
   title,
   entries,
 }: {
+  step: string;
+  eyebrow: string;
   title: string;
   entries: string[];
 }) {
+  if (!entries.length) return null;
+
   return (
-    <div className="credential-group">
-      <h3>{title}</h3>
+    <article className="credential-group">
+      <div className="credential-group-heading">
+        <span className="credential-step" aria-hidden="true">
+          {step}
+        </span>
+        <div>
+          <p className="credentials-overline">{eyebrow}</p>
+          <h3>{title}</h3>
+        </div>
+      </div>
       <ul>
         {entries.map((entry) => (
-          <li key={entry}>
-            {entry}
-            <ArrowUpRight aria-hidden="true" />
-          </li>
+          <li key={entry}>{entry}</li>
         ))}
       </ul>
-    </div>
+    </article>
   );
 }
 
