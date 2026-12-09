@@ -186,9 +186,6 @@ export function DentalPortfolio({
           <a href="#atuacao-tecnica" onClick={() => setMobileMenuOpen(false)}>
             Atuação técnica
           </a>
-          <a href="/agenda" onClick={() => setMobileMenuOpen(false)}>
-            Agenda
-          </a>
           <a href="#contato" onClick={() => setMobileMenuOpen(false)}>
             Contato
           </a>
@@ -284,11 +281,8 @@ export function DentalPortfolio({
           ))}
         </div>
         <div className="case-grid">
-          {visibleCases.map((item, index) => (
-            <article
-              className={`case-card ${index % 3 === 1 ? "case-offset" : ""}`}
-              key={item.slug}
-            >
+          {visibleCases.map((item) => (
+            <article className="case-card" key={item.slug}>
               <button
                 className="case-image-button"
                 type="button"
