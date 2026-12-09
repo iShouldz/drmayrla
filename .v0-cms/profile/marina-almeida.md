@@ -4,8 +4,8 @@ cro: CRO-PE 19672
 role: Cirurgiã-dentista
 headline: "Endodontia que preserva sorrisos. "
 introduction: >-
-  Cirurgiã-Dentista graduada pela ASCES, especialista em tratamento de canal com
-  ciência, técnica e segurança pela ABO-PE.
+  Cirurgiã-Dentista graduada pela ASCES, especializanda em tratamento de canal
+  com ciência, técnica e segurança pela ABO-PE.
 portrait: /v0-cms/profile/foto-perfil-profissional-1901f3.webp
 curriculum: /documents/curriculo-pedro-caitano.pdf
 whatsapp: "5581989891194"
