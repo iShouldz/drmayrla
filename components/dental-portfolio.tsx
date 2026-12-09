@@ -8,7 +8,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Camera,
-  Check,
   Maximize2,
   Menu,
   Minimize2,
@@ -24,6 +23,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AvailabilityCalendar } from "@/components/availability-calendar";
 
 type Profile = {
   name: string;
@@ -186,6 +186,9 @@ export function DentalPortfolio({
           <a href="#atuacao-tecnica" onClick={() => setMobileMenuOpen(false)}>
             Atuação técnica
           </a>
+          <a href="/agenda" onClick={() => setMobileMenuOpen(false)}>
+            Agenda
+          </a>
           <a href="#contato" onClick={() => setMobileMenuOpen(false)}>
             Contato
           </a>
@@ -332,46 +335,21 @@ export function DentalPortfolio({
         </div>
       </section>
 
-      <section className="about-section" id="sobre">
-        <div className="about-inner section-wrap">
-          <div className="about-intro">
-            <p className="eyebrow">Uma prática com propósito</p>
-            <h2>
-              O cuidado começa
-              <br />
-              antes da cadeira.
-            </h2>
-            <p>
-              Mais do que técnica, acredito em uma odontologia que entende
-              pessoas. Escuta ativa, decisões compartilhadas e um plano claro
-              fazem parte de cada encontro.
-            </p>
-            <a className="text-link" href="#contato">
-              Vamos conversar <ArrowRight aria-hidden="true" />
-            </a>
-          </div>
-          <div className="about-detail">
-            <span className="about-quote-mark">“</span>
-            <blockquote>
-              Precisão clínica e naturalidade não são opostos. São o resultado
-              de escolhas feitas com tempo, evidência e respeito.
-            </blockquote>
-            <div className="about-signature">
-              <span className="signature-rule" />
-              {profile.name}
-            </div>
-            <div className="about-principles">
-              <span>
-                <Check aria-hidden="true" /> Planejamento individual
-              </span>
-              <span>
-                <Check aria-hidden="true" /> Evidência científica
-              </span>
-              <span>
-                <Check aria-hidden="true" /> Preservação do natural
-              </span>
-            </div>
-          </div>
+      <section className="about-section agenda-inline-section" id="sobre">
+        <header className="agenda-inline-intro">
+          <p className="eyebrow">Agenda clínica</p>
+          <h2 className="font-serif">Consulte os horários ocupados.</h2>
+          <p>
+            Selecione uma data para visualizar os horários reservados. Os detalhes
+            dos pacientes não são exibidos.
+          </p>
+        </header>
+        <div className="availability-wrap">
+          <AvailabilityCalendar whatsapp={profile.whatsapp} />
+          <p className="agenda-privacy-note">
+            A agenda é atualizada automaticamente. A ausência de horários ocupados
+            não confirma disponibilidade; consulte pelo WhatsApp.
+          </p>
         </div>
       </section>
 
