@@ -57,10 +57,10 @@ function nextLocalDay(date: Date) {
   return localMidnightUtc(year, month - 1, day + 1);
 }
 
-function getGooglePublicIcalUrl(value: string) {
+function getGoogleIcalUrl(value: string) {
   try {
     const url = new URL(value);
-    const validPath = /^\/calendar\/ical\/[^/]+\/public\/basic\.ics$/.test(url.pathname);
+    const validPath = /^\/calendar\/ical\/[^/]+\/(?:public|private-[A-Za-z0-9_-]+)\/basic\.ics$/.test(url.pathname);
 
     if (
       url.protocol !== "https:" ||
@@ -104,7 +104,7 @@ export async function GET(request: Request) {
     return Response.json({ configured: false, month, days: {} });
   }
 
-  const source = getGooglePublicIcalUrl(configuredUrl);
+  const source = getGoogleIcalUrl(configuredUrl);
   if (!source) {
     return Response.json({ error: "calendar_source_unavailable" }, { status: 503 });
   }

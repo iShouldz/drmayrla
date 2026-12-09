@@ -121,6 +121,11 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .case-disclaimer { max-width: 620px; margin: 43px auto 0; font-size: 10px; line-height: 1.7; text-align: center; opacity: .54; }
 
 .about-section { background: var(--card); }
+.agenda-inline-intro { width: min(1120px, calc(100% - 96px)); margin-inline: auto; padding: 88px 0 28px; }
+.agenda-inline-intro .eyebrow { color: var(--primary); }
+.agenda-inline-intro h2 { max-width: 760px; margin: 18px 0 14px; font-size: clamp(42px, 5vw, 62px); line-height: 1.04; text-wrap: balance; }
+.agenda-inline-intro > p:last-child { max-width: 570px; margin: 0; font-size: 15px; line-height: 1.75; opacity: .7; }
+.agenda-inline-section .availability-wrap { padding-bottom: 88px; }
 .about-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14%; padding-block: 112px 116px; }
 .about-intro h2 { margin-top: 22px; font-size: clamp(42px, 5vw, 62px); }
 .about-intro > p:not(.eyebrow) { max-width: 390px; margin: 23px 0 25px; font-size: 12px; line-height: 1.9; opacity: .72; }
@@ -298,6 +303,9 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .case-title-button h3 { font-size: 27px; }
   .case-disclaimer { margin-top: 31px; text-align: left; }
   .about-inner { grid-template-columns: 1fr; gap: 55px; padding-block: 77px; }
+  .agenda-inline-intro { width: calc(100% - 40px); padding: 70px 0 22px; }
+  .agenda-inline-intro h2 { font-size: clamp(39px, 10vw, 54px); }
+  .agenda-inline-section .availability-wrap { padding-bottom: 35px; }
   .technical-practice-section { scroll-margin-top: 70px; padding-block: 76px 0; }
   .technical-practice-intro { margin-bottom: 30px; }
   .technical-practice-heading h2 { width: auto; margin-top: 18px; font-size: clamp(39px, 10vw, 54px); }
