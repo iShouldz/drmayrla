@@ -16,7 +16,7 @@ type AgendaResponse = {
   days: Record<string, BusyInterval[]>;
 };
 
-const weekdays = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+const weekdays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const localDateFormatter = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "UTC",
   weekday: "long",
@@ -91,7 +91,7 @@ export function AvailabilityCalendar({ whatsapp }: { whatsapp: string }) {
   const calendarCells = useMemo(() => {
     const firstDay = new Date(Date.UTC(visibleMonth.year, visibleMonth.monthIndex, 1)).getUTCDay();
     const daysInMonth = new Date(Date.UTC(visibleMonth.year, visibleMonth.monthIndex + 1, 0)).getUTCDate();
-    const leadingCells = (firstDay + 6) % 7;
+    const leadingCells = firstDay;
     const cellCount = Math.ceil((leadingCells + daysInMonth) / 7) * 7;
 
     return Array.from({ length: cellCount }, (_, index) => {
