@@ -101,7 +101,7 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 48px 0 32px; }
 .filter-button { border: 1px solid var(--border); padding: 9px 14px; background: transparent; font-size: 10px; cursor: pointer; transition: all .2s ease; }
 .filter-button:hover, .filter-button.active { background: var(--primary); border-color: var(--primary); color: var(--background); }
-.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8.5%; row-gap: 60px; }
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 5%; row-gap: 60px; }
 .case-card { min-width: 0; }
 .case-offset { margin-top: 100px; }
 .case-image-button { width: 100%; display: block; border: 0; padding: 0; text-align: left; background: transparent; cursor: pointer; }
@@ -258,6 +258,8 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .header-actions { gap: 12px; }
   .curriculum-link { font-size: 10px; }
   .section-wrap { width: calc(100% - 56px); }
+  .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6%; }
+  .case-offset { margin-top: 0; }
   .hero { gap: 5%; min-height: 590px; }
   .hero h1 { font-size: clamp(46px, 6vw, 68px); }
   .hero-stamp { right: -10px; width: 108px; height: 108px; }
@@ -272,7 +274,6 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .brand-copy strong { font-size: 11px; }
   .brand-copy small { font-size: 9px; }
   .header-actions { margin-left: auto; }
-  .header-booking { min-height: 38px; padding: 9px 11px; gap: 8px; font-size: 9px; }
   .curriculum-link { display: none; }
   .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .mobile-menu-toggle svg { width: 19px; height: 19px; }

@@ -199,14 +199,6 @@ export function DentalPortfolio({
               Baixar currículo <ArrowDownRight aria-hidden="true" />
             </a>
           ) : null}
-          <a
-            className="button button-dark header-booking"
-            href={`https://wa.me/${profile.whatsapp}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Agendar consulta <ArrowUpRight aria-hidden="true" />
-          </a>
           <button
             className="mobile-menu-toggle"
             type="button"
