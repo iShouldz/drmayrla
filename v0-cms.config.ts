@@ -1,6 +1,12 @@
 import { z } from 'zod'
 import { defineCollection, defineConfig, fields } from 'v0-cms/config'
 
+const practiceLocationSchema = z.object({
+  name: z.string().min(1),
+  address: z.string().min(1),
+  hours: fields.textarea(),
+})
+
 const clinicalCaseSchema = z.object({
   title: z.string().min(1),
   specialty: z.enum(['Reabilitação Oral', 'Estética', 'Endodontia', 'Clínica Geral']),
@@ -42,6 +48,7 @@ export default defineConfig({
         linkedin: fields.url(),
         instagram: fields.url(),
         location: z.string(),
+        locations: z.array(practiceLocationSchema).optional(),
         education: z.array(z.string()),
         specializations: z.array(z.string()),
         immersionCourses: z.array(z.string()),

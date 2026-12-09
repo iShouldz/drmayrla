@@ -13,6 +13,7 @@ email: mayrla100milene@gmail.com
 linkedin: https://www.linkedin.com/
 instagram: https://www.instagram.com/dra.mayrlamilene/
 location: Feira Nova
+locations: []
 education:
   - Odontologia - ASCES Unita 2024
 specializations:

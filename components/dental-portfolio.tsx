@@ -8,6 +8,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Camera,
+  Clock3,
+  MapPin,
   Maximize2,
   Menu,
   Minimize2,
@@ -25,6 +27,12 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AvailabilityCalendar } from "@/components/availability-calendar";
 
+type PracticeLocation = {
+  name: string;
+  address: string;
+  hours: string;
+};
+
 type Profile = {
   name: string;
   cro: string;
@@ -38,6 +46,7 @@ type Profile = {
   linkedin: string;
   instagram: string;
   location: string;
+  locations?: PracticeLocation[];
   education: string[];
   specializations: string[];
   immersionCourses: string[];
@@ -186,6 +195,11 @@ export function DentalPortfolio({
           <a href="#atuacao-tecnica" onClick={() => setMobileMenuOpen(false)}>
             Atuação técnica
           </a>
+          {profile.locations?.length ? (
+            <a href="#locais" onClick={() => setMobileMenuOpen(false)}>
+              Locais de atendimento
+            </a>
+          ) : null}
           <a href="#contato" onClick={() => setMobileMenuOpen(false)}>
             Contato
           </a>
@@ -462,6 +476,80 @@ export function DentalPortfolio({
           </div>
         </div>
       </section>
+
+      {profile.locations?.length ? (
+        <section className="locations-section section-wrap" id="locais">
+          <div className="section-heading locations-heading">
+            <div>
+              <p className="eyebrow">Locais de atendimento</p>
+              <h2>Onde nos encontramos.</h2>
+            </div>
+            <p className="locations-intro">
+              Endereços, horários e rotas para você encontrar o local mais
+              conveniente.
+            </p>
+          </div>
+          <div className="locations-grid">
+            {profile.locations.map((location) => {
+              const mapQuery = encodeURIComponent(
+                `${location.name}, ${location.address}`,
+              );
+              const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+              const embedUrl = `https://maps.google.com/maps?q=${mapQuery}&output=embed`;
+              const hours = location.hours
+                .split(/\r?\n/)
+                .map((hour) => hour.trim())
+                .filter(Boolean);
+
+              return (
+                <article
+                  className="location-card"
+                  key={`${location.name}-${location.address}`}
+                >
+                  <div className="location-info">
+                    <p className="location-kicker">Local de atendimento</p>
+                    <h3>{location.name}</h3>
+                    <div className="location-address">
+                      <MapPin aria-hidden="true" />
+                      <address>{location.address}</address>
+                    </div>
+                    {hours.length ? (
+                      <div className="location-schedule">
+                        <Clock3 aria-hidden="true" />
+                        <div>
+                          <h4>Horários</h4>
+                          <ul>
+                            {hours.map((hour) => (
+                              <li key={hour}>{hour}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    ) : null}
+                    <a
+                      className="location-directions"
+                      href={mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Abrir rota no Google Maps
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </div>
+                  <iframe
+                    className="location-map"
+                    src={embedUrl}
+                    title={`Mapa interativo: ${location.name}`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <section className="contact-section" id="contato">
         <div className="contact-inner section-wrap">
