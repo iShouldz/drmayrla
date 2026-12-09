@@ -8,7 +8,21 @@ type BusyInterval = {
   start: string;
   end: string;
   allDay: boolean;
+  location?: string;
 };
+
+function normalizeLocation(value: unknown) {
+  if (typeof value !== "string") return undefined;
+
+  const location = value
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160)
+    .trim();
+
+  return location || undefined;
+}
 
 function dateParts(date: Date) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -138,7 +152,7 @@ export async function GET(request: Request) {
     const expandTo = new Date(monthEnd.getTime() + DAY_MS);
     const days: Record<string, BusyInterval[]> = {};
 
-    const addBusyInterval = (start: Date, end: Date, allDay: boolean) => {
+    const addBusyInterval = (start: Date, end: Date, allDay: boolean, location?: string) => {
       if (!isValidDate(start) || !isValidDate(end) || end <= start) return;
 
       const clippedStart = Math.max(start.getTime(), monthStart.getTime());
@@ -160,6 +174,7 @@ export async function GET(request: Request) {
             start: new Date(intervalStart).toISOString(),
             end: new Date(intervalEnd).toISOString(),
             allDay,
+            location,
           });
         }
 
@@ -198,7 +213,12 @@ export async function GET(request: Request) {
           ];
 
       for (const occurrence of occurrences) {
-        addBusyInterval(occurrence.start, occurrence.end, occurrence.isFullDay);
+        addBusyInterval(
+          occurrence.start,
+          occurrence.end,
+          occurrence.isFullDay,
+          normalizeLocation(event.location),
+        );
       }
     }
 

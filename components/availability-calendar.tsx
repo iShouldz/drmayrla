@@ -2,12 +2,13 @@
 
 import { useMemo, useState } from "react";
 import useSWR from "swr";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 
 type BusyInterval = {
   start: string;
   end: string;
   allDay: boolean;
+  location?: string;
 };
 
 type AgendaResponse = {
@@ -240,9 +241,19 @@ export function AvailabilityCalendar({ whatsapp }: { whatsapp: string }) {
               {selectedIntervals.map((interval, index) => (
                 <li key={`${interval.start}-${index}`}>
                   <span className="busy-time-dot" aria-hidden="true" />
-                  {interval.allDay
-                    ? "Dia reservado"
-                    : `${formatTime(interval.start)} – ${formatTime(interval.end)}`}
+                  <span className="busy-time-details">
+                    <span>
+                      {interval.allDay
+                        ? "Dia reservado"
+                        : `${formatTime(interval.start)} – ${formatTime(interval.end)}`}
+                    </span>
+                    {interval.location ? (
+                      <span className="busy-time-location">
+                        <MapPin aria-hidden="true" />
+                        {interval.location}
+                      </span>
+                    ) : null}
+                  </span>
                 </li>
               ))}
             </ul>

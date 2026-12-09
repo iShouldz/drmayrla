@@ -387,8 +387,11 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .agenda-summary { margin: 25px 0 0; font-size: 12px; font-weight: 600; }
 .agenda-message { margin: 25px 0 0; font-size: 13px; line-height: 1.7; opacity: .76; }
 .busy-times-list { display: flex; width: 100%; flex-direction: column; gap: 0; padding: 0; margin: 10px 0 0; list-style: none; }
-.busy-times-list li { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
-.busy-time-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--primary); }
+.busy-times-list li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.busy-time-dot { width: 7px; height: 7px; flex: 0 0 auto; margin-top: 5px; border-radius: 50%; background: var(--primary); }
+.busy-time-details { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.busy-time-location { display: inline-flex; align-items: flex-start; gap: 5px; font-size: 11px; line-height: 1.5; opacity: .68; overflow-wrap: anywhere; }
+.busy-time-location svg { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; }
 .availability-booking { width: 100%; justify-content: space-between; margin-top: auto; padding: 13px 16px; }
 .availability-booking svg { width: 14px; height: 14px; }
 .agenda-privacy-note { max-width: 720px; margin: 18px 0 0; font-size: 11px; line-height: 1.7; opacity: .58; }
