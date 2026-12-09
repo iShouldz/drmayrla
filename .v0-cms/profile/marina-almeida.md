@@ -2,16 +2,16 @@
 name: Dra. Mayrla Milene de Jesus
 cro: CRO-PE 19672
 role: Cirurgiã-dentista
-headline: "Endodontia que preserva sorrisos. "
+headline: 'Endodontia que preserva sorrisos. '
 introduction: >-
   Cirurgiã-Dentista graduada pela ASCES, especializanda em tratamento de canal
   com ciência, técnica e segurança pela ABO-PE.
 portrait: /v0-cms/profile/foto-perfil-profissional-1901f3.webp
 curriculum: /documents/curriculo-pedro-caitano.pdf
-whatsapp: "5581989891194"
+whatsapp: '5581989891194'
 email: mayrla100milene@gmail.com
-linkedin: https://www.linkedin.com/
-instagram: https://www.instagram.com/dra.mayrlamilene/
+linkedin: 'https://www.linkedin.com/'
+instagram: 'https://www.instagram.com/dra.mayrlamilene/'
 location: Feira Nova
 locations:
   - name: Clínica Dra. Maria Juliane
@@ -43,7 +43,7 @@ motorsAndEquipment:
   - >-
     Motores endodônticos com controle de torque e localizador foraminal
     integrado.
-  - Sistemas rotatórios e reciprocantes em NiTi, selecionados conforme anatomia.
+  - 'Sistemas rotatórios e reciprocantes em NiTi, selecionados conforme anatomia.'
   - Ultrassom clínico para procedimentos endodônticos e acabamento restaurador.
   - Fotografia clínica com câmera macro e iluminação dedicada.
 digitalResources:
@@ -57,3 +57,4 @@ clinicalProtocols:
     individual.
   - Registro fotográfico e acompanhamento clínico por etapas.
 ---
+
