@@ -76,7 +76,10 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .hero h1 { max-width: 650px; margin: 26px 0 23px; font-size: clamp(48px, 6.15vw, 82px); line-height: .99; text-wrap: balance; }
 .hero-intro { max-width: 460px; margin: 0; font-size: 14px; line-height: 1.85; opacity: .75; }
 .demo-note { max-width: 460px; margin: 14px 0 0; font-size: 9px; line-height: 1.6; letter-spacing: .04em; opacity: .55; }
-.hero-actions { display: flex; align-items: center; gap: 25px; margin-top: 31px; }
+.hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 31px; }
+.hero-secondary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
+.hero-secondary-actions .text-link { font-size: 10px; font-weight: 500; opacity: .72; transition: opacity .2s ease; }
+.hero-secondary-actions .text-link:hover { opacity: 1; }
 .text-link { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; }
 .text-link svg { transition: transform .2s ease; }
 .text-link:hover svg { transform: translateX(4px); }
@@ -322,7 +325,8 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .hero-copy { padding: 0; }
   .hero h1 { max-width: 540px; margin: 21px 0 18px; font-size: clamp(49px, 12vw, 72px); }
   .hero-intro { font-size: 13px; }
-  .hero-actions { flex-wrap: wrap; gap: 18px; margin-top: 25px; }
+  .hero-actions { gap: 16px; margin-top: 25px; }
+  .hero-secondary-actions { gap: 15px 22px; }
   .hero-note { margin-top: 31px; }
   .hero-visual { max-width: 460px; padding-left: 17px; padding-bottom: 18px; }
   .portrait-frame { aspect-ratio: .95; }

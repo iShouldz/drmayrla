@@ -10,6 +10,7 @@ import {
   Camera,
   Clock3,
   MapPin,
+  MapPinned,
   Maximize2,
   Menu,
   Minimize2,
@@ -186,12 +187,13 @@ export function DentalPortfolio({
           <a href="#inicio" onClick={() => setMobileMenuOpen(false)}>
             Início
           </a>
-          <a href="#sobre" onClick={() => setMobileMenuOpen(false)}>
-            Sobre &amp; Formação
-          </a>
           <a href="#casos" onClick={() => setMobileMenuOpen(false)}>
             Casos Clínicos
           </a>
+          <a href="#agenda" onClick={() => setMobileMenuOpen(false)}>
+            Agenda
+          </a>
+
           <a href="#atuacao-tecnica" onClick={() => setMobileMenuOpen(false)}>
             Atuação técnica
           </a>
@@ -243,9 +245,14 @@ export function DentalPortfolio({
             >
               Agendar uma conversa <ArrowUpRight aria-hidden="true" />
             </a>
-            <a className="text-link" href="#casos">
-              Conheça meu trabalho <ArrowRight aria-hidden="true" />
-            </a>
+            <div className="hero-secondary-actions">
+              <a className="text-link" href="#casos">
+                Conheça meu trabalho <ArrowRight aria-hidden="true" />
+              </a>
+              <a className="text-link" href="#locais">
+                Onde me encontrar <MapPinned aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
         <div className="hero-visual">
@@ -343,20 +350,20 @@ export function DentalPortfolio({
         </div>
       </section>
 
-      <section className="about-section agenda-inline-section" id="sobre">
+      <section className="about-section agenda-inline-section" id="agenda">
         <header className="agenda-inline-intro">
           <p className="eyebrow">Agenda clínica</p>
           <h2 className="font-serif">Consulte os horários ocupados.</h2>
           <p>
-            Selecione uma data para visualizar os horários reservados. Os detalhes
-            dos pacientes não são exibidos.
+            Selecione uma data para visualizar os horários reservados. Os
+            detalhes dos pacientes não são exibidos.
           </p>
         </header>
         <div className="availability-wrap">
           <AvailabilityCalendar whatsapp={profile.whatsapp} />
           <p className="agenda-privacy-note">
-            A agenda é atualizada automaticamente. A ausência de horários ocupados
-            não confirma disponibilidade; consulte pelo WhatsApp.
+            A agenda é atualizada automaticamente. A ausência de horários
+            ocupados não confirma disponibilidade; consulte pelo WhatsApp.
           </p>
         </div>
       </section>
