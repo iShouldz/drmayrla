@@ -183,6 +183,9 @@ export function DentalPortfolio({
           <a href="#atuacao-tecnica" onClick={() => setMobileMenuOpen(false)}>
             Atuação técnica
           </a>
+          <a href="/agenda" onClick={() => setMobileMenuOpen(false)}>
+            Agenda
+          </a>
           <a href="#contato" onClick={() => setMobileMenuOpen(false)}>
             Contato
           </a>
