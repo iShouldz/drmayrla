@@ -197,6 +197,9 @@ export function DentalPortfolio({
           <a href="#atuacao-tecnica" onClick={() => setMobileMenuOpen(false)}>
             Atuação técnica
           </a>
+          <a href="#formacao" onClick={() => setMobileMenuOpen(false)}>
+            Formação & competências
+          </a>
           {profile.locations?.length ? (
             <a href="#locais" onClick={() => setMobileMenuOpen(false)}>
               Locais de atendimento
