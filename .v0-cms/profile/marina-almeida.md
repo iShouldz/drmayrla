@@ -14,7 +14,7 @@ linkedin: https://www.linkedin.com/
 instagram: https://www.instagram.com/dra.mayrlamilene/
 location: Feira Nova
 locations:
-  - name: Gloria do Goita
+  - name: Clínica Dra. Maria Juliane
     address: R. Sen. Vig. Carvalho - Centro, Glória do Goitá - PE, 55620-000, Brazil
     hours: 07:00 - 17:00
 education:
