@@ -178,6 +178,24 @@ content:
         label: Localização
         type: string
         required: true
+      - name: locations
+        label: Locais de atendimento
+        type: object
+        list: true
+        required: false
+        fields:
+          - name: name
+            label: Nome do local
+            type: string
+            required: true
+          - name: address
+            label: Endereço
+            type: string
+            required: true
+          - name: hours
+            label: Horários de atendimento
+            type: text
+            required: true
       - name: education
         label: Graduação
         type: string
