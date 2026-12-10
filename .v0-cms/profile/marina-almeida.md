@@ -17,9 +17,6 @@ locations:
   - name: Clínica Dra. Maria Juliane
     address: R. Sen. Vig. Carvalho - Centro, Glória do Goitá - PE, 55620-000, Brazil
     hours: 07:00 - 17:00
-  - name: Centro de Especialidades Odontológicas
-    address: R. Pacífico Pedrosa, 33 - Centro, Lagoa de Itaenga - PE, 55840-000
-    hours: 07:00 - 17:00
   - name: Nascimento Odontologia
     address: R. Sebastião da Rocha, 162, Feira Nova - PE, 55715-000
     hours: Endodelivery sob demanda
