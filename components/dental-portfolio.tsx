@@ -92,7 +92,6 @@ export function DentalPortfolio({
         : cases.filter((item) => item.specialty === activeFilter),
     [activeFilter, cases],
   );
-
   return (
     <main>
       <header className="site-header">
@@ -166,6 +165,9 @@ export function DentalPortfolio({
 
       <section className="hero section-wrap" id="inicio">
         <div className="hero-copy">
+          <p className="eyebrow hero-context">
+            {profile.role} · {profile.cro} · {profile.location}
+          </p>
           <h1>{profile.headline}</h1>
           <p className="hero-intro">{profile.introduction}</p>
           <div className="hero-actions">

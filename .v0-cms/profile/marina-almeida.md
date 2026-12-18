@@ -24,6 +24,10 @@ education:
   - Odontologia - ASCES Unita 2024
 specializations:
   - Especialização em endodontia - ABO - PE
+practiceAreas:
+  - Endodontia
+  - Reabilitação oral
+  - Dentística estética
 immersionCourses:
   - Imersão em Fotografia Odontológica · 2022
   - Planejamento Digital do Sorriso · 2023

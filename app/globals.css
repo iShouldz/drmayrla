@@ -70,6 +70,7 @@ button { color: inherit; font: inherit; }
 
 .hero { min-height: 670px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 8%; padding-block: 64px 106px; position: relative; }
 .hero-copy { max-width: 610px; padding-bottom: 20px; }
+.hero-context { max-width: 440px; color: var(--primary); }
 .eyebrow { margin: 0; font-size: 9px; line-height: 1.5; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
 .eyebrow-dot { display: inline-block; width: 6px; height: 6px; margin: 0 9px 1px 0; background: var(--primary); border-radius: 50%; }
 h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Georgia, serif; font-weight: 400; letter-spacing: -.045em; }
@@ -95,7 +96,6 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .hero-stamp i { margin-top: 4px; color: var(--primary); font-size: 15px; font-style: normal; }
 .hero-scroll { position: absolute; bottom: 35px; left: 0; display: flex; align-items: center; gap: 9px; font-size: 9px; opacity: .65; }
 .hero-scroll svg { width: 14px; }
-
 .cases-section { padding-block: 116px 122px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 35px; }
 .section-heading h2, .about-intro h2, .contact-inner h2 { margin: 19px 0 0; font-size: clamp(40px, 5.1vw, 64px); line-height: 1.04; text-wrap: balance; }
@@ -279,12 +279,6 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .dialog-main-image:fullscreen .case-image { object-fit: contain; transform: none; transition: none; }
 .dialog-main-image:fullscreen .image-fullscreen-toggle { top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); }
 .dialog-main-image:fullscreen .carousel-controls { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
-.procedure-videos { display: flex; flex-direction: column; gap: 18px; }
-.procedure-video { margin: 0; border: 1px solid var(--border); background: var(--card); }
-.procedure-video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--card); }
-.procedure-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.procedure-video figcaption { padding: 12px 14px; font-size: 12px; line-height: 1.5; }
-.procedure-videos-empty { margin: 0; font-size: 14px; line-height: 1.6; opacity: .7; }
 
 @media (max-width: 960px) {
   .case-dialog { width: calc(100vw - 40px); padding: 32px; }
@@ -309,6 +303,9 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 }
 @media (max-width: 760px) {
   .section-wrap { width: calc(100% - 40px); }
+  .case-loading-content { width: calc(100% - 40px); margin-block: 40px; }
+  .case-loading-layout { grid-template-columns: 1fr; gap: 20px; }
+  .case-loading-gallery { min-height: min(88vw, 400px); }
   .site-header { height: 70px; padding: 0 20px; }
   .brand-monogram { font-size: 29px; }
   .brand-copy strong { font-size: 11px; }
@@ -322,6 +319,7 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .desktop-nav.is-open { display: flex; }
   .desktop-nav a { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 42px; padding-block: 57px 88px; }
+  .hero-context { font-size: 8px; }
   .hero-copy { padding: 0; }
   .hero h1 { max-width: 540px; margin: 21px 0 18px; font-size: clamp(49px, 12vw, 72px); }
   .hero-intro { font-size: 13px; }
@@ -474,6 +472,21 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 }
 
 .case-page-header { position: sticky; top: 0; z-index: 20; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 16px; padding: max(12px, env(safe-area-inset-top)) clamp(20px, 5vw, 52px) 12px; border-bottom: 1px solid var(--border); background: var(--background); }
+.case-loading-content { width: min(100% - 48px, 1120px); margin: 72px auto; }
+.case-loading-copy { display: grid; gap: 14px; max-width: 620px; margin-bottom: 40px; }
+.case-loading-copy span, .case-loading-facts span { display: block; height: 12px; background: var(--card); animation: case-loading-pulse 1.25s ease-in-out infinite alternate; }
+.case-loading-copy span:first-child { width: 30%; height: 9px; }
+.case-loading-copy span:nth-child(2) { width: 75%; height: 48px; }
+.case-loading-copy span:last-child { width: 62%; height: 16px; }
+.case-loading-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, .7fr); gap: 32px; }
+.case-loading-gallery { min-height: 430px; background: var(--card); animation: case-loading-pulse 1.25s ease-in-out infinite alternate; }
+.case-loading-facts { display: flex; flex-direction: column; gap: 18px; padding-top: 12px; }
+.case-loading-facts span { width: 100%; height: 52px; }
+.case-loading-facts span:first-child { width: 42%; height: 9px; }
+@keyframes case-loading-pulse { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .case-loading-copy span, .case-loading-gallery, .case-loading-facts span { animation: none; }
+}
 .case-back-link, .case-home-link { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; }
 .case-back-link svg { width: 17px; height: 17px; transition: transform .2s ease; }
 .case-back-link:hover svg { transform: translateX(-3px); }
@@ -482,11 +495,14 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .case-home-link .brand-monogram { font-size: 26px; }
 .clinical-case-main { width: min(1280px, calc(100% - 96px)); margin-inline: auto; padding-block: clamp(38px, 6vw, 76px) 100px; }
 .clinical-case-heading { max-width: 900px; margin-bottom: clamp(30px, 4vw, 52px); }
-.clinical-case-heading .eyebrow, .clinical-case-facts > .eyebrow, .clinical-case-technique > header .eyebrow, .clinical-case-videos > header .eyebrow { color: var(--primary); }
+.clinical-case-heading .eyebrow, .clinical-case-facts > .eyebrow, .clinical-case-technique > header .eyebrow { color: var(--primary); }
 .clinical-case-heading h1 { margin: 12px 0 16px; font-size: clamp(42px, 7vw, 82px); line-height: 1.03; text-wrap: balance; }
 .clinical-case-summary { max-width: 680px; margin: 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.75; opacity: .76; }
 .clinical-case-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); align-items: start; gap: clamp(28px, 5vw, 72px); }
 .clinical-case-gallery, .clinical-case-facts { min-width: 0; }
+.case-detail-media { position: relative; min-width: 0; overflow: hidden; background: var(--card); }
+.case-detail-video { position: relative; width: 100%; aspect-ratio: 1.22; }
+.case-detail-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .case-detail-image { position: relative; display: block; width: 100%; aspect-ratio: 1.22; overflow: hidden; border: 0; padding: 0; background: var(--card); text-align: left; cursor: zoom-in; }
 .case-detail-image img { object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .case-detail-image:hover img { transform: scale(1.025); }
@@ -499,6 +515,9 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .case-gallery-controls button.selected { border-bottom-color: var(--primary); color: var(--primary); opacity: 1; }
 .case-gallery-thumbnail { position: relative; display: block; width: 100%; aspect-ratio: 1.45; overflow: hidden; background: var(--card); }
 .case-gallery-thumbnail img { object-fit: cover; }
+.case-gallery-thumbnail.is-video { display: grid; place-items: center; }
+.case-gallery-play { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--primary); color: var(--background); }
+.case-gallery-play svg { width: 13px; height: 13px; fill: currentColor; }
 .clinical-case-facts { padding: clamp(22px, 3vw, 34px); background: var(--card); }
 .clinical-case-facts dl { display: flex; flex-direction: column; gap: 0; margin: 22px 0 0; }
 .clinical-case-facts dl > div { display: flex; flex-direction: column; gap: 5px; padding: 16px 0; border-top: 1px solid var(--border); }
@@ -506,18 +525,17 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .clinical-case-facts dd { margin: 0; font-family: var(--font-playfair), Georgia, serif; font-size: 22px; line-height: 1.35; }
 .clinical-case-facts .case-tags { margin-top: 16px; }
 .clinical-case-disclaimer { margin: 24px 0 0; font-size: 11px; line-height: 1.7; opacity: .62; }
-.clinical-case-story, .clinical-case-technique, .clinical-case-videos { margin-top: clamp(68px, 9vw, 116px); }
+.clinical-case-story, .clinical-case-technique { margin-top: clamp(68px, 9vw, 116px); }
 .clinical-case-story { max-width: 820px; }
 .clinical-case-story > .eyebrow { color: var(--primary); }
-.clinical-case-story h2, .clinical-case-technique h2, .clinical-case-videos h2 { margin: 12px 0 26px; font-family: var(--font-playfair), Georgia, serif; font-size: clamp(32px, 4.2vw, 50px); font-weight: 400; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.clinical-case-story h2, .clinical-case-technique h2 { margin: 12px 0 26px; font-family: var(--font-playfair), Georgia, serif; font-size: clamp(32px, 4.2vw, 50px); font-weight: 400; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
 .clinical-case-story .case-content { display: block; margin-top: 24px; font-size: 16px; line-height: 1.9; }
 .clinical-case-story .patient-summary { margin-top: 24px; }
-.clinical-case-technique > header, .clinical-case-videos > header { margin-bottom: 24px; }
+.clinical-case-technique > header { margin-bottom: 24px; }
 .clinical-technical-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .clinical-technical-grid .technical-field { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 22px; border: 1px solid var(--border); }
 .clinical-technical-grid .technical-field h3 { margin: 0; font-size: 12px; font-weight: 600; }
 .clinical-technical-grid .technical-field p { font-size: 14px; }
-.clinical-case-videos .procedure-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .case-image-viewer { position: fixed; inset: 0; top: 0; left: 0; display: block; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; transform: none !important; translate: none !important; --tw-translate-x: 0 !important; --tw-translate-y: 0 !important; overflow: hidden; border: 0; border-radius: 0; padding: 0; background: var(--foreground); color: var(--background); }
 .case-viewer-stage { position: absolute; inset: 0; }
 .case-viewer-image { object-fit: contain; }
@@ -552,10 +570,10 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .case-gallery-controls button { flex-basis: 88px; }
   .clinical-case-facts { display: block; padding: 22px; }
   .clinical-case-facts dl { margin-top: 15px; }
-  .clinical-case-story, .clinical-case-technique, .clinical-case-videos { margin-top: 64px; }
-  .clinical-case-story h2, .clinical-case-technique h2, .clinical-case-videos h2 { margin-bottom: 20px; font-size: 34px; }
+  .clinical-case-story, .clinical-case-technique { margin-top: 64px; }
+  .clinical-case-story h2, .clinical-case-technique h2 { margin-bottom: 20px; font-size: 34px; }
   .clinical-case-story .case-content { font-size: 15px; line-height: 1.85; }
-  .clinical-technical-grid, .clinical-case-videos .procedure-videos { grid-template-columns: minmax(0, 1fr); }
+  .clinical-technical-grid { grid-template-columns: minmax(0, 1fr); }
   .clinical-technical-grid .technical-field { padding: 18px; }
   .case-viewer-close { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); }
   .case-viewer-controls { bottom: max(16px, env(safe-area-inset-bottom)); }

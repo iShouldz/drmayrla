@@ -23,6 +23,7 @@ const clinicalCaseSchema = z.object({
   materials: z.string(),
   protocol: z.string(),
   prognosis: z.string(),
+  featured: z.boolean().optional(),
 })
 
 export default defineConfig({
@@ -51,6 +52,7 @@ export default defineConfig({
         locations: z.array(practiceLocationSchema).optional(),
         education: z.array(z.string()),
         specializations: z.array(z.string()),
+        practiceAreas: z.array(z.string()).optional(),
         immersionCourses: z.array(z.string()),
         competencies: z.array(z.string()),
         clinicalMaterials: z.array(z.string()).optional(),
