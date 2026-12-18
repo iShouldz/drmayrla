@@ -191,9 +191,7 @@ export function ClinicalCasePage({
                   <Badge variant="outline" key={tag}>{tag}</Badge>
                 ))}
               </div>
-              <p className="clinical-case-disclaimer">
-                Estudo clínico demonstrativo. Cada plano deve ser individualizado após avaliação profissional.
-              </p>
+             
             </aside>
           </div>
 

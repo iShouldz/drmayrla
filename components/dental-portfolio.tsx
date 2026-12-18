@@ -354,10 +354,7 @@ export function DentalPortfolio({
             <p className="eyebrow">Formação & atualização</p>
             <h2>Conhecimento que acompanha cada caso.</h2>
           </div>
-          <p className="credentials-intro">
-            Da graduação às imersões práticas, uma trajetória dedicada à
-            odontologia e ao cuidado em endodontia.
-          </p>
+        
         </div>
         <div className="credentials-layout">
           <aside className="credentials-aside">
@@ -423,10 +420,7 @@ export function DentalPortfolio({
               <p className="eyebrow">Locais de atendimento</p>
               <h2>Onde nos encontramos.</h2>
             </div>
-            <p className="locations-intro">
-              Endereços, horários e rotas para você encontrar o local mais
-              conveniente.
-            </p>
+            
           </div>
           <div className="locations-grid">
             {profile.locations.map((location) => {
