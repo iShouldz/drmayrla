@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light',
   themeColor: '#FAF9F6',
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({
@@ -27,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR" className={`${playfair.variable} ${jakarta.variable} bg-background`}>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${playfair.variable} ${jakarta.variable} bg-background`}>
       <body className="antialiased font-sans">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
