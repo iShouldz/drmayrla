@@ -96,21 +96,6 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .hero-stamp i { margin-top: 4px; color: var(--primary); font-size: 15px; font-style: normal; }
 .hero-scroll { position: absolute; bottom: 35px; left: 0; display: flex; align-items: center; gap: 9px; font-size: 9px; opacity: .65; }
 .hero-scroll svg { width: 14px; }
-.hero-discovery { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 5vw, 64px); margin-top: -24px; margin-bottom: 28px; padding-block: 25px; border-block: 1px solid var(--border); }
-.hero-practice-areas > .eyebrow { color: var(--primary); }
-.hero-practice-areas ul { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 13px 0 14px; padding: 0; list-style: none; }
-.hero-practice-areas li { font-size: 12px; line-height: 1.6; }
-.hero-practice-areas .text-link { font-size: 11px; }
-.featured-case-card { display: flex; min-width: 0; align-items: center; gap: 16px; padding: 12px; background: var(--card); transition: background .2s ease; }
-.featured-case-card:hover { background: var(--border); }
-.featured-case-image { position: relative; display: block; width: 145px; flex: 0 0 145px; aspect-ratio: 1.4; overflow: hidden; background: var(--background); }
-.featured-case-image img { object-fit: cover; }
-.featured-case-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 8px; }
-.featured-case-copy .eyebrow { color: var(--primary); font-size: 8px; }
-.featured-case-copy strong { font-family: var(--font-playfair), Georgia, serif; font-size: clamp(18px, 2vw, 24px); font-weight: 400; line-height: 1.2; }
-.featured-case-link { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; }
-.featured-case-link svg { width: 13px; height: 13px; }
-
 .cases-section { padding-block: 116px 122px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 35px; }
 .section-heading h2, .about-intro h2, .contact-inner h2 { margin: 19px 0 0; font-size: clamp(40px, 5.1vw, 64px); line-height: 1.04; text-wrap: balance; }
@@ -310,8 +295,6 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .locations-grid { grid-template-columns: 1fr; }
   .locations-grid:has(.location-card:only-child) { max-width: none; }
   .hero { gap: 5%; min-height: 590px; }
-  .hero-discovery { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; }
-  .hero-discovery:has(.hero-practice-areas:only-child) { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(46px, 6vw, 68px); }
   .hero-stamp { right: -10px; width: 108px; height: 108px; }
   .about-inner, .credentials-layout { gap: 8%; }
@@ -320,6 +303,9 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 }
 @media (max-width: 760px) {
   .section-wrap { width: calc(100% - 40px); }
+  .case-loading-content { width: calc(100% - 40px); margin-block: 40px; }
+  .case-loading-layout { grid-template-columns: 1fr; gap: 20px; }
+  .case-loading-gallery { min-height: min(88vw, 400px); }
   .site-header { height: 70px; padding: 0 20px; }
   .brand-monogram { font-size: 29px; }
   .brand-copy strong { font-size: 11px; }
@@ -334,14 +320,6 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
   .desktop-nav a { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 42px; padding-block: 57px 88px; }
   .hero-context { font-size: 8px; }
-  .hero-discovery { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: -15px; margin-bottom: 12px; padding-block: 20px; }
-  .hero-discovery:has(.hero-practice-areas:only-child) { grid-template-columns: minmax(0, 1fr); }
-  .hero-practice-areas ul { gap: 7px 14px; margin-block: 10px 12px; }
-  .hero-practice-areas li { font-size: 11px; }
-  .featured-case-card { gap: 12px; padding: 10px; }
-  .featured-case-image { width: 112px; flex-basis: 112px; }
-  .featured-case-copy .eyebrow { font-size: 7px; }
-  .featured-case-copy strong { font-size: 19px; }
   .hero-copy { padding: 0; }
   .hero h1 { max-width: 540px; margin: 21px 0 18px; font-size: clamp(49px, 12vw, 72px); }
   .hero-intro { font-size: 13px; }
@@ -494,6 +472,21 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 }
 
 .case-page-header { position: sticky; top: 0; z-index: 20; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 16px; padding: max(12px, env(safe-area-inset-top)) clamp(20px, 5vw, 52px) 12px; border-bottom: 1px solid var(--border); background: var(--background); }
+.case-loading-content { width: min(100% - 48px, 1120px); margin: 72px auto; }
+.case-loading-copy { display: grid; gap: 14px; max-width: 620px; margin-bottom: 40px; }
+.case-loading-copy span, .case-loading-facts span { display: block; height: 12px; background: var(--card); animation: case-loading-pulse 1.25s ease-in-out infinite alternate; }
+.case-loading-copy span:first-child { width: 30%; height: 9px; }
+.case-loading-copy span:nth-child(2) { width: 75%; height: 48px; }
+.case-loading-copy span:last-child { width: 62%; height: 16px; }
+.case-loading-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, .7fr); gap: 32px; }
+.case-loading-gallery { min-height: 430px; background: var(--card); animation: case-loading-pulse 1.25s ease-in-out infinite alternate; }
+.case-loading-facts { display: flex; flex-direction: column; gap: 18px; padding-top: 12px; }
+.case-loading-facts span { width: 100%; height: 52px; }
+.case-loading-facts span:first-child { width: 42%; height: 9px; }
+@keyframes case-loading-pulse { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .case-loading-copy span, .case-loading-gallery, .case-loading-facts span { animation: none; }
+}
 .case-back-link, .case-home-link { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; }
 .case-back-link svg { width: 17px; height: 17px; transition: transform .2s ease; }
 .case-back-link:hover svg { transform: translateX(-3px); }
