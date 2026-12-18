@@ -40,6 +40,7 @@ type Profile = {
   locations?: PracticeLocation[];
   education: string[];
   specializations: string[];
+  practiceAreas?: string[];
   immersionCourses: string[];
   competencies: string[];
   clinicalMaterials?: string[];
@@ -64,6 +65,7 @@ type ClinicalCase = {
   materials: string;
   protocol: string;
   prognosis: string;
+  featured?: boolean;
   videos?: string[];
 };
 
@@ -92,6 +94,8 @@ export function DentalPortfolio({
         : cases.filter((item) => item.specialty === activeFilter),
     [activeFilter, cases],
   );
+  const featuredCase = cases.find((item) => item.featured);
+  const practiceAreas = profile.practiceAreas ?? [];
 
   return (
     <main>
@@ -166,6 +170,9 @@ export function DentalPortfolio({
 
       <section className="hero section-wrap" id="inicio">
         <div className="hero-copy">
+          <p className="eyebrow hero-context">
+            {profile.role} · {profile.cro} · {profile.location}
+          </p>
           <h1>{profile.headline}</h1>
           <p className="hero-intro">{profile.introduction}</p>
           <div className="hero-actions">
@@ -204,6 +211,39 @@ export function DentalPortfolio({
           <ArrowDownRight aria-hidden="true" />
         </a>
       </section>
+
+      {practiceAreas.length || featuredCase ? (
+        <section className="hero-discovery section-wrap" aria-label="Áreas de atuação e caso em destaque">
+          {practiceAreas.length ? (
+            <div className="hero-practice-areas">
+              <p className="eyebrow">Áreas de atuação</p>
+              <ul>
+                {practiceAreas.map((area) => <li key={area}>{area}</li>)}
+              </ul>
+              <a className="text-link" href="#casos">
+                Explorar casos clínicos <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          ) : null}
+          {featuredCase ? (
+            <Link className="featured-case-card" href={`/casos/${featuredCase.slug}`}>
+              <span className="featured-case-image">
+                <Image
+                  src={featuredCase.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 760px) 34vw, 18vw"
+                />
+              </span>
+              <span className="featured-case-copy">
+                <span className="eyebrow">Caso em destaque · {featuredCase.specialty}</span>
+                <strong>{featuredCase.title}</strong>
+                <span className="featured-case-link">Ver caso <ArrowUpRight aria-hidden="true" /></span>
+              </span>
+            </Link>
+          ) : null}
+        </section>
+      ) : null}
 
       <section className="cases-section section-wrap" id="casos">
         <div className="section-heading cases-heading">

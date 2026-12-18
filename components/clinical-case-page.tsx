@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Maximize2,
+  Play,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -46,15 +47,40 @@ export function ClinicalCasePage({
   const images = item.gallery?.length
     ? item.gallery
     : [item.beforeImage || item.image, item.radiographImage || item.image, item.image];
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [imageViewerOpen, setImageViewerOpen] = useState(false);
-  const activeImage = images[activeImageIndex] || item.image;
   const videoEmbeds = (item.videos ?? [])
     .map(getYouTubeEmbedUrl)
     .filter((url): url is string => Boolean(url));
+  const galleryItems = [
+    ...images.map((src, index) => ({
+      type: "image" as const,
+      src,
+      label: `Imagem ${String(index + 1).padStart(2, "0")}`,
+    })),
+    ...videoEmbeds.map((src, index) => ({
+      type: "video" as const,
+      src,
+      label: `Vídeo ${String(index + 1).padStart(2, "0")}`,
+    })),
+  ];
+  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
+  const [imageViewerOpen, setImageViewerOpen] = useState(false);
+  const activeMedia = galleryItems[activeMediaIndex] ?? {
+    type: "image" as const,
+    src: item.image,
+    label: "Imagem 01",
+  };
+  const activeImage = activeMedia.type === "image" ? activeMedia.src : item.image;
+  const imageItems = galleryItems.filter((media) => media.type === "image");
+  const activeImagePosition = galleryItems
+    .slice(0, activeMediaIndex + (activeMedia.type === "image" ? 1 : 0))
+    .filter((media) => media.type === "image").length - 1;
 
-  const changeImage = (direction: number) => {
-    setActiveImageIndex((current) => (current + direction + images.length) % images.length);
+  const changeMedia = (direction: number) => {
+    setActiveMediaIndex((current) => (current + direction + galleryItems.length) % galleryItems.length);
+  };
+  const changeViewerImage = (direction: number) => {
+    const nextImage = imageItems[(activeImagePosition + direction + imageItems.length) % imageItems.length];
+    setActiveMediaIndex(galleryItems.findIndex((media) => media.type === "image" && media.src === nextImage.src));
   };
 
   return (
@@ -83,46 +109,65 @@ export function ClinicalCasePage({
           </header>
 
           <div className="clinical-case-hero">
-            <section className="clinical-case-gallery" aria-label="Galeria de imagens do caso">
-              <button
-                className="case-detail-image"
-                type="button"
-                onClick={() => setImageViewerOpen(true)}
-                aria-label={`Abrir imagem ${activeImageIndex + 1} em tela cheia`}
-              >
-                <Image
-                  src={activeImage}
-                  alt={`Imagem ${activeImageIndex + 1} de ${images.length}: ${item.title}`}
-                  fill
-                  priority
-                  sizes="(max-width: 760px) 100vw, 65vw"
-                  className="case-image"
-                />
-                <span className="case-image-expand" aria-hidden="true">
-                  <Maximize2 />
-                  <span>Ampliar imagem</span>
-                </span>
-                {images.length > 1 ? (
+            <section className="clinical-case-gallery" aria-label="Galeria de imagens e vídeos do caso">
+              <div className="case-detail-media">
+                {activeMedia.type === "image" ? (
+                  <button
+                    className="case-detail-image"
+                    type="button"
+                    onClick={() => setImageViewerOpen(true)}
+                    aria-label={`Abrir ${activeMedia.label.toLowerCase()} em tela cheia`}
+                  >
+                    <Image
+                      src={activeMedia.src}
+                      alt={`${activeMedia.label} de ${item.title}`}
+                      fill
+                      priority={activeMediaIndex === 0}
+                      sizes="(max-width: 760px) 100vw, 65vw"
+                      className="case-image"
+                    />
+                    <span className="case-image-expand" aria-hidden="true">
+                      <Maximize2 />
+                      <span>Ampliar imagem</span>
+                    </span>
+                  </button>
+                ) : (
+                  <div className="case-detail-video">
+                    <iframe
+                      src={activeMedia.src}
+                      title={`${item.title} — ${activeMedia.label}`}
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  </div>
+                )}
+                {galleryItems.length > 1 ? (
                   <span className="case-image-count" aria-hidden="true">
-                    {String(activeImageIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
+                    {String(activeMediaIndex + 1).padStart(2, "0")} / {String(galleryItems.length).padStart(2, "0")}
                   </span>
                 ) : null}
-              </button>
-              {images.length > 1 ? (
-                <div className="case-gallery-controls" role="group" aria-label="Escolher imagem do caso">
-                  {images.map((image, index) => (
+              </div>
+              {galleryItems.length > 1 ? (
+                <div className="case-gallery-controls" role="group" aria-label="Escolher mídia do caso">
+                  {galleryItems.map((media, index) => (
                     <button
-                      key={`${image}-${index}`}
+                      key={`${media.type}-${media.src}-${index}`}
                       type="button"
-                      className={activeImageIndex === index ? "selected" : ""}
-                      aria-pressed={activeImageIndex === index}
-                      aria-label={`Mostrar imagem ${index + 1}`}
-                      onClick={() => setActiveImageIndex(index)}
+                      className={activeMediaIndex === index ? "selected" : ""}
+                      aria-pressed={activeMediaIndex === index}
+                      aria-label={`Mostrar ${media.label.toLowerCase()}`}
+                      onClick={() => setActiveMediaIndex(index)}
                     >
-                      <span className="case-gallery-thumbnail">
-                        <Image src={image} alt="" fill sizes="120px" />
+                      <span className={`case-gallery-thumbnail ${media.type === "video" ? "is-video" : ""}`}>
+                        {media.type === "image" ? (
+                          <Image src={media.src} alt="" fill sizes="120px" />
+                        ) : (
+                          <span className="case-gallery-play" aria-hidden="true"><Play /></span>
+                        )}
                       </span>
-                      <span>Imagem {String(index + 1).padStart(2, "0")}</span>
+                      <span>{media.label}</span>
                     </button>
                   ))}
                 </div>
@@ -174,21 +219,6 @@ export function ClinicalCasePage({
             </div>
           </section>
 
-          {item.videos?.length ? (
-            <section className="clinical-case-videos" aria-labelledby="case-videos-title">
-              <header>
-                <p className="eyebrow">Registro visual</p>
-                <h2 id="case-videos-title">Vídeos do procedimento</h2>
-              </header>
-              {videoEmbeds.length ? (
-                <ProcedureVideos sources={videoEmbeds} />
-              ) : (
-                <p className="procedure-videos-empty">
-                  Os links cadastrados não são endereços válidos do YouTube.
-                </p>
-              )}
-            </section>
-          ) : null}
         </article>
       </main>
 
@@ -198,7 +228,7 @@ export function ClinicalCasePage({
           <div className="case-viewer-stage">
             <Image
               src={activeImage}
-              alt={`Imagem ampliada ${activeImageIndex + 1} de ${images.length}: ${item.title}`}
+              alt={`Imagem ampliada ${activeImagePosition + 1} de ${imageItems.length}: ${item.title}`}
               fill
               sizes="100vw"
               className="case-viewer-image"
@@ -212,13 +242,13 @@ export function ClinicalCasePage({
           >
             <X aria-hidden="true" />
           </button>
-          {images.length > 1 ? (
+          {imageItems.length > 1 ? (
             <div className="case-viewer-controls" role="group" aria-label="Navegar pelas imagens">
-              <button type="button" onClick={() => changeImage(-1)} aria-label="Imagem anterior">
+              <button type="button" onClick={() => changeViewerImage(-1)} aria-label="Imagem anterior">
                 <ArrowLeft aria-hidden="true" />
               </button>
-              <span>{String(activeImageIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>
-              <button type="button" onClick={() => changeImage(1)} aria-label="Próxima imagem">
+              <span>{String(activeImagePosition + 1).padStart(2, "0")} / {String(imageItems.length).padStart(2, "0")}</span>
+              <button type="button" onClick={() => changeViewerImage(1)} aria-label="Próxima imagem">
                 <ArrowRight aria-hidden="true" />
               </button>
             </div>
@@ -258,27 +288,5 @@ function TechnicalField({ label, value }: { label: string; value: string }) {
       <h3>{label}</h3>
       <p>{value}</p>
     </article>
-  );
-}
-
-function ProcedureVideos({ sources }: { sources: string[] }) {
-  return (
-    <div className="procedure-videos">
-      {sources.map((source, index) => (
-        <figure className="procedure-video" key={`${source}-${index}`}>
-          <div className="procedure-video-frame">
-            <iframe
-              src={source}
-              title={`Vídeo do procedimento ${index + 1}`}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
-          <figcaption>Vídeo {String(index + 1).padStart(2, "0")}</figcaption>
-        </figure>
-      ))}
-    </div>
   );
 }

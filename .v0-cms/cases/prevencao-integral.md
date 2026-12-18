@@ -1,6 +1,7 @@
 ---
 title: Retratamento endodôntico
 specialty: Endodontia
+featured: true
 duration: 1 consulta
 image: /v0-cms/cases/caso-02-dente-662cc7.webp
 gallery:
