@@ -1,31 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import {
   ArrowDownRight,
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Camera,
   Clock3,
   MapPin,
   MapPinned,
-  Maximize2,
   Menu,
-  Minimize2,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "cn";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AvailabilityCalendar } from "@/components/availability-calendar";
 
 type PracticeLocation = {
@@ -69,7 +59,6 @@ type ClinicalCase = {
   radiographImage?: string;
   tags: string[];
   patientSummary: string;
-  bodyContent?: ReactNode;
   diagnosis: string;
   dentalElements: string;
   materials: string;
@@ -94,37 +83,7 @@ export function DentalPortfolio({
   cases: ClinicalCase[];
 }) {
   const [activeFilter, setActiveFilter] = useState("Todos");
-  const [selectedCase, setSelectedCase] = useState<ClinicalCase | null>(null);
-  const [caseView, setCaseView] = useState(0);
-  const [isImageFullscreen, setIsImageFullscreen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const mainImageRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const syncFullscreenState = () => {
-      setIsImageFullscreen(document.fullscreenElement === mainImageRef.current);
-    };
-
-    document.addEventListener("fullscreenchange", syncFullscreenState);
-    return () =>
-      document.removeEventListener("fullscreenchange", syncFullscreenState);
-  }, []);
-
-  const toggleImageFullscreen = async () => {
-    const imageFrame = mainImageRef.current;
-    if (!imageFrame) return;
-
-    if (document.fullscreenElement === imageFrame) {
-      await document.exitFullscreen();
-      return;
-    }
-
-    try {
-      await imageFrame.requestFullscreen();
-    } catch {
-      setIsImageFullscreen(false);
-    }
-  };
 
   const visibleCases = useMemo(
     () =>
@@ -133,36 +92,6 @@ export function DentalPortfolio({
         : cases.filter((item) => item.specialty === activeFilter),
     [activeFilter, cases],
   );
-
-  const openCase = (item: ClinicalCase) => {
-    setSelectedCase(item);
-    setCaseView(0);
-    setIsImageFullscreen(false);
-  };
-
-  const caseImages = selectedCase
-    ? selectedCase.gallery?.length
-      ? selectedCase.gallery
-      : [
-          selectedCase.beforeImage || selectedCase.image,
-          selectedCase.radiographImage || selectedCase.image,
-          selectedCase.image,
-        ]
-    : [];
-  const imageForView = caseImages[caseView] || "";
-  const hasCaseVideos = Boolean(
-    selectedCase?.videos?.some((video) => video.trim()),
-  );
-  const caseVideoEmbeds = (selectedCase?.videos ?? [])
-    .map(getYouTubeEmbedUrl)
-    .filter((embedUrl): embedUrl is string => Boolean(embedUrl));
-
-  const changeCaseImage = (direction: number) => {
-    setCaseView(
-      (current) =>
-        (current + direction + caseImages.length) % caseImages.length,
-    );
-  };
 
   return (
     <main>
@@ -307,10 +236,9 @@ export function DentalPortfolio({
         <div className="case-grid">
           {visibleCases.map((item) => (
             <article className="case-card" key={item.slug}>
-              <button
+              <Link
                 className="case-image-button"
-                type="button"
-                onClick={() => openCase(item)}
+                href={`/casos/${item.slug}`}
                 aria-label={`Ver detalhes do caso: ${item.title}`}
               >
                 <div className="case-image-wrap">
@@ -328,19 +256,18 @@ export function DentalPortfolio({
                     <ArrowUpRight aria-hidden="true" />
                   </span>
                 </div>
-              </button>
+              </Link>
               <div className="case-meta">
                 <span>{item.specialty}</span>
                 <span>{item.duration}</span>
               </div>
-              <button
+              <Link
                 className="case-title-button"
-                onClick={() => openCase(item)}
-                type="button"
+                href={`/casos/${item.slug}`}
               >
                 <h3>{item.title}</h3>
                 <ArrowUpRight aria-hidden="true" />
-              </button>
+              </Link>
               <div className="case-tags">
                 {item.tags.map((tag) => (
                   <Badge variant="outline" key={tag}>
@@ -620,245 +547,7 @@ export function DentalPortfolio({
         </div>
       </footer>
 
-      <Dialog
-        open={!!selectedCase}
-        onOpenChange={(open) => {
-          if (!open) {
-            setSelectedCase(null);
-            setIsImageFullscreen(false);
-          }
-        }}
-      >
-        <DialogContent className="case-dialog">
-          {selectedCase && (
-            <>
-              <DialogHeader className="dialog-heading">
-                <p className="eyebrow">
-                  {selectedCase.specialty} · {selectedCase.duration}
-                </p>
-                <DialogTitle>{selectedCase.title}</DialogTitle>
-                <DialogDescription>
-                  Estudo clínico demonstrativo · conteúdo sujeito a revisão
-                  profissional
-                </DialogDescription>
-              </DialogHeader>
-              <div className="dialog-layout">
-                <div className="dialog-gallery">
-                  <div className="dialog-main-image" ref={mainImageRef}>
-                    <Image
-                      src={imageForView}
-                      alt={`Imagem ${caseView + 1} de ${caseImages.length}: ${selectedCase.title}`}
-                      fill
-                      sizes={
-                        isImageFullscreen
-                          ? "100vw"
-                          : "(max-width: 760px) 90vw, 42vw"
-                      }
-                      className="case-image"
-                    />
-                    <button
-                      type="button"
-                      className="image-fullscreen-toggle"
-                      onClick={toggleImageFullscreen}
-                      aria-label={
-                        isImageFullscreen
-                          ? "Sair da tela cheia"
-                          : "Expandir imagem em tela cheia"
-                      }
-                    >
-                      {isImageFullscreen ? (
-                        <Minimize2 aria-hidden="true" />
-                      ) : (
-                        <Maximize2 aria-hidden="true" />
-                      )}
-                      <span>
-                        {isImageFullscreen
-                          ? "Sair da tela cheia"
-                          : "Tela cheia"}
-                      </span>
-                    </button>
-                    <div className="carousel-controls">
-                      <button
-                        type="button"
-                        onClick={() => changeCaseImage(-1)}
-                        aria-label="Imagem anterior"
-                      >
-                        <ArrowLeft aria-hidden="true" />
-                      </button>
-                      <span>
-                        {String(caseView + 1).padStart(2, "0")} /{" "}
-                        {String(caseImages.length).padStart(2, "0")}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => changeCaseImage(1)}
-                        aria-label="Próxima imagem"
-                      >
-                        <ArrowRight aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                  <div
-                    className="gallery-controls"
-                    role="group"
-                    aria-label="Escolher imagem do caso"
-                  >
-                    {caseImages.map((image, index) => (
-                      <button
-                        key={`${image}-${index}`}
-                        type="button"
-                        className={caseView === index ? "selected" : ""}
-                        aria-pressed={caseView === index}
-                        aria-label={`Mostrar imagem ${index + 1}`}
-                        onClick={() => setCaseView(index)}
-                      >
-                        <span className="gallery-thumbnail">
-                          <Image src={image} alt="" fill sizes="96px" />
-                        </span>
-                        <span className="gallery-label">
-                          {String(index + 1).padStart(2, "0")} · Imagem{" "}
-                          {index + 1}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="dialog-details">
-                  <Tabs defaultValue="resumo">
-                    <TabsList className="case-tabs">
-                      <TabsTrigger value="resumo">Resumo do caso</TabsTrigger>
-                      <TabsTrigger value="tecnica">Ficha técnica</TabsTrigger>
-                      {hasCaseVideos && (
-                        <TabsTrigger value="videos">Vídeos</TabsTrigger>
-                      )}
-                    </TabsList>
-                    <TabsContent value="resumo" className="tab-panel">
-                      <div className="case-content-block">
-                        <p className="eyebrow">
-                          {selectedCase.bodyContent
-                            ? "Relato do caso"
-                            : "Resumo do caso"}
-                        </p>
-                        {selectedCase.bodyContent || (
-                          <p className="patient-summary">
-                            {selectedCase.patientSummary}
-                          </p>
-                        )}
-                      </div>
-                      <div className="case-facts">
-                        <span>Duração estimada</span>
-                        <strong>{selectedCase.duration}</strong>
-                        <span>Área clínica</span>
-                        <strong>{selectedCase.specialty}</strong>
-                      </div>
-                      <div className="case-tags">
-                        {selectedCase.tags.map((tag) => (
-                          <Badge variant="outline" key={tag}>
-                            {tag}
-                          </Badge>
-                        ))}
-                      </div>
-                    </TabsContent>
-                    <TabsContent value="tecnica" className="tab-panel">
-                      <p className="eyebrow">Para equipes clínicas</p>
-                      <TechnicalField
-                        label="Diagnóstico"
-                        value={selectedCase.diagnosis}
-                      />
-                      <TechnicalField
-                        label="Elementos dentais"
-                        value={selectedCase.dentalElements}
-                      />
-                      <TechnicalField
-                        label="Materiais / sistemas"
-                        value={selectedCase.materials}
-                      />
-                      <TechnicalField
-                        label="Protocolo executado"
-                        value={selectedCase.protocol}
-                      />
-                      <TechnicalField
-                        label="Prognóstico"
-                        value={selectedCase.prognosis}
-                      />
-                    </TabsContent>
-                    {hasCaseVideos && (
-                      <TabsContent value="videos" className="tab-panel">
-                        <p className="eyebrow">Vídeos do procedimento</p>
-                        {caseVideoEmbeds.length > 0 ? (
-                          <ProcedureVideos sources={caseVideoEmbeds} />
-                        ) : (
-                          <p className="procedure-videos-empty">
-                            Os links cadastrados não são endereços válidos do
-                            YouTube.
-                          </p>
-                        )}
-                      </TabsContent>
-                    )}
-                  </Tabs>
-                </div>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </main>
-  );
-}
-
-function getYouTubeEmbedUrl(value: string): string | null {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:") return null;
-
-    const host = url.hostname.toLowerCase();
-    const path = url.pathname.split("/").filter(Boolean);
-    let videoId: string | null = null;
-
-    if (host === "youtu.be") {
-      videoId = path[0] ?? null;
-    } else if (
-      [
-        "youtube.com",
-        "www.youtube.com",
-        "m.youtube.com",
-        "youtube-nocookie.com",
-        "www.youtube-nocookie.com",
-      ].includes(host)
-    ) {
-      if (path[0] === "watch") {
-        videoId = url.searchParams.get("v");
-      } else if (["embed", "shorts", "live"].includes(path[0] ?? "")) {
-        videoId = path[1] ?? null;
-      }
-    }
-
-    if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return null;
-    return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
-  } catch {
-    return null;
-  }
-}
-
-function ProcedureVideos({ sources }: { sources: string[] }) {
-  return (
-    <div className="procedure-videos">
-      {sources.map((source, index) => (
-        <figure className="procedure-video" key={`${source}-${index}`}>
-          <div className="procedure-video-frame">
-            <iframe
-              src={source}
-              title={`Vídeo do procedimento ${index + 1}`}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
-          <figcaption>Vídeo {String(index + 1).padStart(2, "0")}</figcaption>
-        </figure>
-      ))}
-    </div>
   );
 }
 
@@ -892,15 +581,6 @@ function CredentialGroup({
         ))}
       </ul>
     </article>
-  );
-}
-
-function TechnicalField({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="technical-field">
-      <span>{label}</span>
-      <p>{value}</p>
-    </div>
   );
 }
 
