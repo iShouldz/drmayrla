@@ -121,6 +121,15 @@ h1, h2, blockquote, .dialog-heading h2 { font-family: var(--font-playfair), Geor
 .case-title-button:hover svg { transform: translate(3px, -3px); }
 .case-tags, .competency-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
 .case-tags [data-slot="badge"], .competency-tags [data-slot="badge"] { border-color: var(--border); color: var(--foreground); border-radius: 0; padding: 4px 8px; font-size: 9px; font-weight: 400; }
+.case-pagination { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); }
+.case-pagination-status { font-size: 11px; line-height: 1.5; opacity: .68; }
+.case-pagination-controls { display: flex; align-items: center; gap: 10px; }
+.case-pagination-controls button { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--border); background: transparent; color: var(--foreground); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.case-pagination-controls button:hover:not(:disabled) { background: var(--primary); color: var(--background); }
+.case-pagination-controls button:disabled { cursor: not-allowed; opacity: .4; }
+.case-pagination-controls button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.case-pagination-controls button svg { width: 18px; height: 18px; }
+.case-pagination-controls > span { min-width: 46px; font-size: 10px; font-variant-numeric: tabular-nums; text-align: center; }
 .case-disclaimer { max-width: 620px; margin: 43px auto 0; font-size: 10px; line-height: 1.7; text-align: center; opacity: .54; }
 
 .about-section { background: var(--card); }
