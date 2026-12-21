@@ -17,6 +17,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { cn } from "cn";
 import { AvailabilityCalendar } from "@/components/availability-calendar";
+import { TestimonialsCarousel } from "@/components/testimonials-carousel";
 
 type PracticeLocation = {
   name: string;
@@ -46,6 +47,14 @@ type Profile = {
   motorsAndEquipment?: string[];
   digitalResources?: string[];
   clinicalProtocols?: string[];
+};
+
+type PatientTestimonial = {
+  slug: string;
+  patientName: string;
+  testimonial: string;
+  audio?: string;
+  caseSlug?: string;
 };
 
 type ClinicalCase = {
@@ -78,9 +87,11 @@ const filters = [
 export function DentalPortfolio({
   profile,
   cases,
+  testimonials,
 }: {
   profile: Profile;
   cases: ClinicalCase[];
+  testimonials: PatientTestimonial[];
 }) {
   const [activeFilter, setActiveFilter] = useState("Todos");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -118,6 +129,11 @@ export function DentalPortfolio({
           <a href="#casos" onClick={() => setMobileMenuOpen(false)}>
             Casos Clínicos
           </a>
+          {testimonials.length > 0 ? (
+            <a href="#depoimentos" onClick={() => setMobileMenuOpen(false)}>
+              Depoimentos
+            </a>
+          ) : null}
           <a href="#agenda" onClick={() => setMobileMenuOpen(false)}>
             Agenda
           </a>
@@ -281,6 +297,11 @@ export function DentalPortfolio({
           ))}
         </div>
       </section>
+
+      <TestimonialsCarousel
+        testimonials={testimonials}
+        cases={cases.map(({ slug, title }) => ({ slug, title }))}
+      />
 
       <section className="about-section agenda-inline-section" id="agenda">
         <header className="agenda-inline-intro">
