@@ -102,7 +102,7 @@ export function TestimonialsCarousel({
                 </div>
                 {testimonial.audio ? (
                   <div className="testimonial-audio-panel">
-                    <span className="eyebrow">Voz do paciente</span>
+                    <span className="eyebrow">Relato do paciente</span>
                     <audio controls preload="none" src={testimonial.audio}>
                       Seu navegador não oferece suporte à reprodução de áudio.
                     </audio>
