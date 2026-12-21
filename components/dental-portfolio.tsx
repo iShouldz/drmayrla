@@ -191,7 +191,7 @@ export function DentalPortfolio({
       <section className="hero section-wrap" id="inicio">
         <div className="hero-copy">
           <p className="eyebrow hero-context">
-            {profile.role} · {profile.cro} · {profile.location}
+            {profile.role} · {profile.cro}
           </p>
           <h1>{profile.headline}</h1>
           <p className="hero-intro">{profile.introduction}</p>
@@ -280,7 +280,7 @@ export function DentalPortfolio({
                     className="case-image"
                   />
                   <span className="image-caption">
-                    REGISTRO CLÍNICO · CASO ILUSTRATIVO
+                    REGISTRO CLÍNICO
                   </span>
                   <span className="case-open">
                     <ArrowUpRight aria-hidden="true" />
