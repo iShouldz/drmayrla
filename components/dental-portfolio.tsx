@@ -346,8 +346,7 @@ export function DentalPortfolio({
           <p className="eyebrow">Agenda clínica</p>
           <h2 className="font-serif">Consulte os horários ocupados.</h2>
           <p>
-            Selecione uma data para visualizar os horários reservados. Os
-            detalhes dos pacientes não são exibidos.
+            Selecione uma data para visualizar os horários reservados.
           </p>
         </header>
         <div className="availability-wrap">
