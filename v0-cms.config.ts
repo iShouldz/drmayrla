@@ -7,6 +7,13 @@ const practiceLocationSchema = z.object({
   hours: fields.textarea(),
 })
 
+const testimonialSchema = z.object({
+  patientName: z.string().min(1),
+  testimonial: z.string().min(1),
+  audio: z.string().optional(),
+  caseSlug: fields.reference('cases').optional(),
+})
+
 const clinicalCaseSchema = z.object({
   title: z.string().min(1),
   specialty: z.enum(['Reabilitação Oral', 'Estética', 'Endodontia', 'Clínica Geral']),
@@ -31,6 +38,12 @@ export default defineConfig({
     cases: defineCollection({
       label: 'Casos clínicos',
       schema: clinicalCaseSchema,
+    }),
+    testimonials: defineCollection({
+      label: 'Depoimentos de pacientes',
+      body: false,
+      titleField: 'patientName',
+      schema: testimonialSchema,
     }),
     profile: defineCollection({
       label: 'Perfil profissional',

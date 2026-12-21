@@ -6,6 +6,15 @@ export default async function Page() {
   const profile = await cms.getEntry('profile', 'marina-almeida')
   if (!profile) notFound()
 
-  const cases = await cms.getEntries('cases')
-  return <DentalPortfolio profile={profile.data} cases={cases.map(({ slug, data }) => ({ slug, ...data }))} />
+  const [cases, testimonials] = await Promise.all([
+    cms.getEntries('cases'),
+    cms.getEntries('testimonials'),
+  ])
+  return (
+    <DentalPortfolio
+      profile={profile.data}
+      cases={cases.map(({ slug, data }) => ({ slug, ...data }))}
+      testimonials={testimonials.map(({ slug, data }) => ({ slug, ...data }))}
+    />
+  )
 }

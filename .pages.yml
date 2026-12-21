@@ -7,6 +7,10 @@ media:
     label: Documentos profissionais
     input: public/documents
     output: /documents
+  - name: audio
+    label: Áudios de depoimentos
+    input: public/audio
+    output: /audio
 
 content:
   - name: cases
@@ -113,6 +117,45 @@ content:
         required: true
         options:
           format: markdown
+
+  - name: testimonials
+    label: Depoimentos de pacientes
+    type: collection
+    path: .v0-cms/testimonials
+    filename: "{primary}.md"
+    view:
+      primary: patientName
+    operations:
+      create: true
+      rename: true
+      delete: true
+    fields:
+      - name: patientName
+        label: Nome para exibição
+        type: string
+        required: true
+      - name: testimonial
+        label: Texto do depoimento
+        type: text
+        required: true
+      - name: audio
+        label: Áudio (opcional)
+        type: file
+        required: false
+        options:
+          media: audio
+          extensions:
+            - mp3
+            - wav
+            - m4a
+            - ogg
+      - name: caseSlug
+        label: Caso clínico relacionado (opcional)
+        type: reference
+        required: false
+        options:
+          collection: cases
+          value: "{name}"
 
   - name: profile
     label: Perfil profissional
