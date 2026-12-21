@@ -202,7 +202,7 @@ export function DentalPortfolio({
               target="_blank"
               rel="noreferrer"
             >
-              Agendar uma conversa <ArrowUpRight aria-hidden="true" />
+              Agendar consulta <ArrowUpRight aria-hidden="true" />
             </a>
             <div className="hero-secondary-actions">
               <a className="text-link" href="#casos">
@@ -363,7 +363,7 @@ export function DentalPortfolio({
         <div className="technical-practice-inner section-wrap">
           <header className="technical-practice-intro">
             <div className="technical-practice-heading">
-              <p className="eyebrow">Atuação técnica · Bastidores do cuidado</p>
+              <p className="eyebrow">Atuação técnica</p>
               <h2>
                 Precisão que começa
                 <br />

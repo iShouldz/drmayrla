@@ -5,7 +5,8 @@ import { cms } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Agenda | Dra. Mayrla Milene",
-  description: "Consulte os horários ocupados e a disponibilidade registrada na agenda clínica.",
+  description:
+    "Consulte os horários ocupados e a disponibilidade registrada na agenda clínica.",
 };
 
 type AgendaProfile = {
@@ -33,7 +34,12 @@ export default async function AgendaPage() {
           </span>
         </a>
         <p className="agenda-header-note">Agenda clínica</p>
-        <a className="button button-dark agenda-header-booking" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">
+        <a
+          className="button button-dark agenda-header-booking"
+          href={`https://wa.me/${profile.whatsapp}`}
+          target="_blank"
+          rel="noreferrer"
+        >
           Agendar consulta
         </a>
       </header>
@@ -41,20 +47,21 @@ export default async function AgendaPage() {
       <section className="agenda-intro section-wrap">
         <p className="eyebrow">Disponibilidade sincronizada</p>
         <h1 className="font-serif">Uma visão clara da agenda.</h1>
-        <p>
-          Selecione uma data para consultar os horários ocupados. Os detalhes dos pacientes não são exibidos.
-        </p>
+        <p>Selecione uma data para consultar os horários ocupados.</p>
       </section>
 
       <div className="availability-wrap">
         <AvailabilityCalendar whatsapp={profile.whatsapp} />
         <p className="agenda-privacy-note">
-          A agenda é atualizada automaticamente. A ausência de horários ocupados não confirma disponibilidade; consulte pelo WhatsApp.
+          A agenda é atualizada automaticamente. A ausência de horários ocupados
+          não confirma disponibilidade; consulte pelo WhatsApp.
         </p>
       </div>
 
       <footer className="agenda-footer section-wrap">
-        <a className="text-link" href="/">Voltar ao portfólio</a>
+        <a className="text-link" href="/">
+          Voltar ao portfólio
+        </a>
         <span>Horários apresentados no fuso de Recife.</span>
       </footer>
     </main>

@@ -205,7 +205,6 @@ export function ClinicalCasePage({
 
           <section className="clinical-case-technique" aria-labelledby="case-technique-title">
             <header>
-              <p className="eyebrow">Para equipes clínicas</p>
               <h2 id="case-technique-title">Ficha técnica</h2>
             </header>
             <div className="clinical-technical-grid">
