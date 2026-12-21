@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 type Testimonial = {
@@ -16,7 +16,8 @@ type ClinicalCaseLink = {
   title: string;
 };
 
-const PAGE_SIZE = 3;
+const DESKTOP_PAGE_SIZE = 3;
+const MOBILE_PAGE_SIZE = 1;
 
 export function TestimonialsCarousel({
   testimonials,
@@ -26,13 +27,26 @@ export function TestimonialsCarousel({
   cases: ClinicalCaseLink[];
 }) {
   const [pageIndex, setPageIndex] = useState(0);
+  const [pageSize, setPageSize] = useState(DESKTOP_PAGE_SIZE);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 760px)");
+    const updatePageSize = () => {
+      setPageSize(mobileQuery.matches ? MOBILE_PAGE_SIZE : DESKTOP_PAGE_SIZE);
+      setPageIndex(0);
+    };
+
+    updatePageSize();
+    mobileQuery.addEventListener("change", updatePageSize);
+    return () => mobileQuery.removeEventListener("change", updatePageSize);
+  }, []);
 
   if (!testimonials.length) return null;
 
-  const pageCount = Math.ceil(testimonials.length / PAGE_SIZE);
+  const pageCount = Math.ceil(testimonials.length / pageSize);
   const visibleTestimonials = testimonials.slice(
-    pageIndex * PAGE_SIZE,
-    (pageIndex + 1) * PAGE_SIZE,
+    pageIndex * pageSize,
+    (pageIndex + 1) * pageSize,
   );
 
   return (
