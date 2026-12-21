@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 type Testimonial = {
@@ -16,6 +16,9 @@ type ClinicalCaseLink = {
   title: string;
 };
 
+const DESKTOP_PAGE_SIZE = 3;
+const MOBILE_PAGE_SIZE = 1;
+
 export function TestimonialsCarousel({
   testimonials,
   cases,
@@ -23,62 +26,93 @@ export function TestimonialsCarousel({
   testimonials: Testimonial[];
   cases: ClinicalCaseLink[];
 }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState<"next" | "previous">("next");
+  const [pageIndex, setPageIndex] = useState(0);
+  const [pageSize, setPageSize] = useState(DESKTOP_PAGE_SIZE);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 760px)");
+    const updatePageSize = () => {
+      setPageSize(mobileQuery.matches ? MOBILE_PAGE_SIZE : DESKTOP_PAGE_SIZE);
+      setPageIndex(0);
+    };
+
+    updatePageSize();
+    mobileQuery.addEventListener("change", updatePageSize);
+    return () => mobileQuery.removeEventListener("change", updatePageSize);
+  }, []);
 
   if (!testimonials.length) return null;
 
-  const activeTestimonial = testimonials[activeIndex];
-  const caseSlug = activeTestimonial.caseSlug?.split("/").pop()?.replace(/\.md$/, "");
-  const linkedCase = cases.find((item) => item.slug === caseSlug);
-
-  function moveCarousel(nextIndex: number, nextDirection: "next" | "previous") {
-    setDirection(nextDirection);
-    setActiveIndex((nextIndex + testimonials.length) % testimonials.length);
-  }
+  const pageCount = Math.ceil(testimonials.length / pageSize);
+  const visibleTestimonials = testimonials.slice(
+    pageIndex * pageSize,
+    (pageIndex + 1) * pageSize,
+  );
 
   return (
-    <section className="testimonials-section section-wrap" id="depoimentos" aria-labelledby="testimonials-title">
-      <div className="testimonials-heading">
-        <div>
-          <p className="eyebrow">Relatos de pacientes</p>
-          <h2 id="testimonials-title">Cuidado que se <em>ouve e se sente.</em></h2>
-        </div>
-        {testimonials.length > 1 ? (
-          <div className="testimonials-controls" role="group" aria-label="Navegar pelos depoimentos">
-            <button type="button" aria-label="Depoimento anterior" onClick={() => moveCarousel(activeIndex - 1, "previous")}>
-              <ChevronLeft aria-hidden="true" />
-            </button>
-            <span aria-live="polite">{String(activeIndex + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}</span>
-            <button type="button" aria-label="Próximo depoimento" onClick={() => moveCarousel(activeIndex + 1, "next")}>
-              <ChevronRight aria-hidden="true" />
-            </button>
+    <section className="testimonials-section" id="depoimentos" aria-labelledby="testimonials-title">
+      <div className="testimonials-inner section-wrap">
+        <div className="testimonials-heading">
+          <div>
+            <p className="eyebrow">Relatos de pacientes</p>
+            <h2 id="testimonials-title">Cuidado que se <em>ouve e se sente.</em></h2>
           </div>
-        ) : null}
-      </div>
-
-      <article className={`testimonial-slide slide-${direction}`} key={activeTestimonial.slug}>
-        <div className="testimonial-copy">
-          <Quote className="testimonial-quote-icon" aria-hidden="true" />
-          <blockquote>{activeTestimonial.testimonial}</blockquote>
-          <p className="testimonial-author">{activeTestimonial.patientName}</p>
-          {linkedCase ? (
-            <a className="testimonial-case-link" href={`/casos/${linkedCase.slug}`}>
-              Conheça o caso relacionado: {linkedCase.title} <ArrowUpRight aria-hidden="true" />
-            </a>
+          {pageCount > 1 ? (
+            <div className="testimonials-controls" role="group" aria-label="Navegar pelas páginas de depoimentos">
+              <button
+                type="button"
+                aria-label="Página anterior de depoimentos"
+                disabled={pageIndex === 0}
+                onClick={() => setPageIndex((currentPage) => currentPage - 1)}
+              >
+                <ChevronLeft aria-hidden="true" />
+              </button>
+              <span aria-live="polite">{pageIndex + 1} / {pageCount}</span>
+              <button
+                type="button"
+                aria-label="Próxima página de depoimentos"
+                disabled={pageIndex === pageCount - 1}
+                onClick={() => setPageIndex((currentPage) => currentPage + 1)}
+              >
+                <ChevronRight aria-hidden="true" />
+              </button>
+            </div>
           ) : null}
         </div>
-        <div className="testimonial-audio-panel">
-          <span className="eyebrow">Voz do paciente</span>
-          {activeTestimonial.audio ? (
-            <audio controls preload="none" src={activeTestimonial.audio}>
-              Seu navegador não oferece suporte à reprodução de áudio.
-            </audio>
-          ) : (
-            <p>Este depoimento está disponível em texto.</p>
-          )}
+
+        <div className="testimonials-grid" aria-live="polite">
+          {visibleTestimonials.map((testimonial) => {
+            const caseSlug = testimonial.caseSlug
+              ?.split("/")
+              .pop()
+              ?.replace(/\.md$/, "");
+            const linkedCase = cases.find((item) => item.slug === caseSlug);
+
+            return (
+              <article className="testimonial-card" key={testimonial.slug}>
+                <div className="testimonial-copy">
+                  <Quote className="testimonial-quote-icon" aria-hidden="true" />
+                  <blockquote>{testimonial.testimonial}</blockquote>
+                  <p className="testimonial-author">{testimonial.patientName}</p>
+                  {linkedCase ? (
+                    <a className="testimonial-case-link" href={`/casos/${linkedCase.slug}`}>
+                      Conheça o caso relacionado: {linkedCase.title} <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
+                {testimonial.audio ? (
+                  <div className="testimonial-audio-panel">
+                    <span className="eyebrow">Voz do paciente</span>
+                    <audio controls preload="none" src={testimonial.audio}>
+                      Seu navegador não oferece suporte à reprodução de áudio.
+                    </audio>
+                  </div>
+                ) : null}
+              </article>
+            );
+          })}
         </div>
-      </article>
+      </div>
     </section>
   );
 }

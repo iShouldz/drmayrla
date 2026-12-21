@@ -8,6 +8,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Camera,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   MapPin,
   MapPinned,
@@ -83,6 +85,7 @@ const filters = [
   "Endodontia",
   "Clínica Geral",
 ];
+const CASES_PER_PAGE = 6;
 
 export function DentalPortfolio({
   profile,
@@ -94,14 +97,20 @@ export function DentalPortfolio({
   testimonials: PatientTestimonial[];
 }) {
   const [activeFilter, setActiveFilter] = useState("Todos");
+  const [casePage, setCasePage] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const visibleCases = useMemo(
+  const filteredCases = useMemo(
     () =>
       activeFilter === "Todos"
         ? cases
         : cases.filter((item) => item.specialty === activeFilter),
     [activeFilter, cases],
+  );
+  const casePageCount = Math.ceil(filteredCases.length / CASES_PER_PAGE);
+  const visibleCases = filteredCases.slice(
+    casePage * CASES_PER_PAGE,
+    (casePage + 1) * CASES_PER_PAGE,
   );
   return (
     <main>
@@ -245,7 +254,10 @@ export function DentalPortfolio({
               key={filter}
               type="button"
               aria-pressed={activeFilter === filter}
-              onClick={() => setActiveFilter(filter)}
+              onClick={() => {
+                setActiveFilter(filter);
+                setCasePage(0);
+              }}
             >
               {filter}
             </button>
@@ -296,6 +308,32 @@ export function DentalPortfolio({
             </article>
           ))}
         </div>
+        {casePageCount > 1 ? (
+          <nav className="case-pagination" aria-label="Paginação dos casos clínicos">
+            <span className="case-pagination-status" aria-live="polite">
+              {casePage * CASES_PER_PAGE + 1}–{Math.min((casePage + 1) * CASES_PER_PAGE, filteredCases.length)} de {filteredCases.length} casos
+            </span>
+            <div className="case-pagination-controls" role="group" aria-label="Navegar pelos casos clínicos">
+              <button
+                type="button"
+                aria-label="Página anterior de casos"
+                disabled={casePage === 0}
+                onClick={() => setCasePage((page) => page - 1)}
+              >
+                <ChevronLeft aria-hidden="true" />
+              </button>
+              <span aria-live="polite">{casePage + 1} / {casePageCount}</span>
+              <button
+                type="button"
+                aria-label="Próxima página de casos"
+                disabled={casePage === casePageCount - 1}
+                onClick={() => setCasePage((page) => page + 1)}
+              >
+                <ChevronRight aria-hidden="true" />
+              </button>
+            </div>
+          </nav>
+        ) : null}
       </section>
 
       <TestimonialsCarousel
